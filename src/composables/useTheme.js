@@ -39,4 +39,19 @@ function toggleTheme() {
     apply(theme.value)
 }
 
+// 系统主题变化时动态跟随(仅当用户未手动选择过主题时): 明系统→明, 暗系统→暗
+const mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null
+const onSysChange = e => {
+    let saved = null
+    try { saved = localStorage.getItem(THEME_KEY) } catch (err) { /* 忽略隐私模式 */ }
+    if (saved !== 'dark' && saved !== 'light') {
+        theme.value = e.matches ? 'light' : 'dark'
+        apply(theme.value)
+    }
+}
+if (mq) {
+    if (mq.addEventListener) mq.addEventListener('change', onSysChange)
+    else if (mq.addListener) mq.addListener(onSysChange) // 兼容旧版 Safari
+}
+
 export { theme, initTheme, toggleTheme }
