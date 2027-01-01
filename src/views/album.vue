@@ -70,8 +70,8 @@
                     <div class="lb-zoom" @wheel="wheelZoom" @pointerdown="onPtrDown" @pointermove="onPtrMove"
                         @pointerup="onPtrUp" @pointercancel="onPtrUp" @dblclick="onDbl" @click.stop
                         @touchstart="onTouchStart" @touchmove="onTouchMove" @touchend="onTouchEnd">
-                        <img :src="cur.photos[viewer].src" :alt="cur.photos[viewer].title || ''"
-                            :style="zoomStyle" draggable="false">
+                        <img ref="imgEl" :src="cur.photos[viewer].src" :alt="cur.photos[viewer].title || ''"
+                            :style="zoomStyle" @load="recalcBase" draggable="false">
                     </div>
                     <figcaption v-if="cur.photos[viewer].title || cur.photos[viewer].text">
                         <b>{{ cur.photos[viewer].title }}</b>
@@ -119,13 +119,29 @@ function step(d) {
 
 /* ---------- 灯箱缩放平移 ---------- */
 // s 缩放倍数(1=适配窗口), x/y 平移量(相对中心, px)
+// 关键: 显示尺寸 = 适配尺寸 × s, 浏览器按原始分辨率重采样 —— 放大是真实的放大, 不是拉伸缩小后的位图
 const zoom = ref({ s: 1, x: 0, y: 0 })
+const base = ref({ w: 0, h: 0 }) // scale=1 时的适配显示尺寸
+const imgEl = ref(null)
+
 const zoomStyle = computed(() => ({
-    transform: `translate(${zoom.value.x}px, ${zoom.value.y}px) scale(${zoom.value.s})`
+    width: (base.value.w * zoom.value.s).toFixed(1) + 'px',
+    height: (base.value.h * zoom.value.s).toFixed(1) + 'px',
+    transform: `translate(${zoom.value.x}px, ${zoom.value.y}px)`
 }))
 
 function resetZoom() {
     zoom.value = { s: 1, x: 0, y: 0 }
+}
+
+// 图片加载/窗口变化时重算适配尺寸(小图不放大超过 1:1)
+function recalcBase() {
+    const el = imgEl.value
+    if (!el || !el.naturalWidth) return
+    const availW = Math.min(window.innerWidth - 140, 1060)
+    const availH = window.innerHeight - 220
+    const k = Math.min(availW / el.naturalWidth, availH / el.naturalHeight, 1)
+    base.value = { w: el.naturalWidth * k, h: el.naturalHeight * k }
 }
 
 // 按钮步进缩放: 以图片中心为锚 ±1.3 倍
@@ -212,9 +228,13 @@ function onKey(e) {
     if (e.key === 'ArrowLeft') step(-1)
     if (e.key === 'ArrowRight') step(1)
 }
-onMounted(() => window.addEventListener('keydown', onKey))
+onMounted(() => {
+    window.addEventListener('keydown', onKey)
+    window.addEventListener('resize', recalcBase)
+})
 onUnmounted(() => {
     window.removeEventListener('keydown', onKey)
+    window.removeEventListener('resize', recalcBase)
     document.body.style.overflow = ''
 })
 </script>
@@ -450,8 +470,14 @@ onUnmounted(() => {
     align-items: center;
 }
 
-/* 缩放平移层: touch-action 禁掉浏览器默认手势, 交给自写的捏合逻辑 */
+/* 缩放平移层: 固定可用空间(不随图片放大而跳动), touch-action 禁掉浏览器默认手势 */
 .lb-zoom {
+    width: min(1060px, calc(100vw - 140px));
+    height: calc(100vh - 220px);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     touch-action: none;
     cursor: grab;
     user-select: none;
@@ -461,12 +487,13 @@ onUnmounted(() => {
     }
 
     img {
-        max-width: 100%;
-        max-height: calc(100vh - 200px);
-        object-fit: contain;
+        display: block;
         border-radius: 10px;
         box-shadow: 0 24px 70px rgba(0, 0, 0, .5);
         will-change: transform;
+        /* 尺寸由 JS 按缩放倍数实时给出, 不用 CSS 约束(约束会把重采样压回小尺寸) */
+        max-width: none;
+        max-height: none;
     }
 }
 

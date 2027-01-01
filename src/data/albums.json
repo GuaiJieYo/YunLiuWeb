@@ -1,12 +1,1 @@
-[
-  {
-    "id": "z2",
-    "name": "按钮测试",
-    "photos": [
-      {
-        "src": "/imgs/banner/banner1.jpg",
-        "title": ""
-      }
-    ]
-  }
-]
+[{"id": "z3", "name": "诊断相册", "photos": [{"src": "/imgs/banner/banner1.jpg"}]}]
