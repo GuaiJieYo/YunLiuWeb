@@ -2,7 +2,7 @@ import { createApp } from 'vue'
 import router from './router'
 import VueLazyLoad from 'vue3-lazyload'
 import 'vue-toast-notification/dist/theme-bootstrap.css'
-import 'misans/lib/Normal/MiSansVF.min.css'
+// MiSans 字体改由公共 CDN 加载（npmmirror，国内快且稳），不再打包进构建产物
 import './styles/base.less'
 import './styles/iconfont.css'
 import App from './App.vue'
