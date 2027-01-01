@@ -38,7 +38,7 @@
         </div>
 
         <div class="bottom">
-            <p>Copyright &copy; 2019 - {{ year }} <b>YunLiuStudio</b> · 网页由 <a href="https://github.com/GuaiJieYo/YunLiuWeb"
+            <p>该网站已安静地运行了 <b class="days">{{ days }}</b> 天 · Copyright &copy; 2019 - {{ year }} <b>YunLiuStudio</b> · 网页由 <a href="https://github.com/GuaiJieYo/YunLiuWeb"
                     target="_blank">GuaiJie</a> 编写, 已开源至 <a href="https://github.com/GuaiJieYo/YunLiuWeb"
                     target="_blank"><i class="iconfont icon-github"></i> GitHub</a></p>
             <p v-if="$version && $version.sid">版本 <span class="ver">{{ $version.sid }}</span> · 更新于 {{ $version.date }}</p>
@@ -50,6 +50,9 @@
 import { SERVER } from '../config'
 
 const year = new Date().getFullYear()
+
+// 网站运行天数: 由 vite.config.js 构建时注入的首次 commit 时间戳起算
+const days = Math.max(1, Math.floor((Date.now() - Number(__SITE_BIRTH__)) / 86400000))
 
 const List = [
     { title: 'BiliBili', link: 'https://space.bilibili.com/436928745', icon: 'icon-bilibili' },
@@ -222,6 +225,18 @@ const List = [
                 &:hover { color: var(--c-accent); }
 
                 i { font-size: .95em; }
+            }
+
+            // 运行天数: 琥珀微高亮
+            .days {
+                padding: 2px 9px;
+                border-radius: 999px;
+                background: var(--hover-tint);
+                border: 1px solid var(--c-line);
+                color: var(--c-accent);
+                font-weight: 700;
+                font-size: .85rem;
+                font-variant-numeric: tabular-nums;
             }
 
             .ver {

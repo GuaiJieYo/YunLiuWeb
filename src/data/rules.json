@@ -1,0 +1,12 @@
+[
+    {
+        "key": "game",
+        "label": "玩家条约",
+        "file": "YunLiuCraftGameRules.md"
+    },
+    {
+        "key": "group",
+        "label": "群聊守则",
+        "file": "YunLiuCraftGroupRules.md"
+    }
+]

@@ -8,11 +8,7 @@
             <div class="content" v-reveal="{ delay: 80 }">
                 <span class="eyebrow">The City · 灾缘之城</span>
                 <h2>龙渊城</h2>
-                <p class="lead">
-                    2453 年的陨石雨吞没了星辰市, 神秘力量在灾区四散 —— 而龙渊城, 恰好生长在灾区的边界上, 替幸存者们收容乡愁。
-                    老城的瓷韵与新城的霓虹在此相拥: <b>西街</b>的烟火、<b>瓷溪川</b>的陶语、<b>竞技场</b>的战鼓、<b>璎珞湖</b>的孔灯……
-                    这座城 24 小时不眠, 而它的下一章, 由你执笔。
-                </p>
+                <p class="lead" v-html="leadHtml"></p>
 
                 <ul class="facts">
                     <li v-for="f in Facts" :key="f.label">
@@ -31,14 +27,14 @@
 
 <script setup>
 import { SERVER } from '../config'
+// 龙渊城数据: 用本地管理工具(npm run admin)"首页"页签维护, lead 支持 <b> 标签, 换行自动转 <br>
+import { longyuan } from '../data/home.json'
 
-// 数据取自世界观与《龙渊城史》: 灾变年份 / 小蕉接管 / 地标之最
-const Facts = [
-    { value: '2453', label: '灾变之年' },
-    { value: '2504', label: '小蕉接管龙渊' },
-    { value: '100 格', label: '龙渊塔之巅' },
-    { value: '5 台 8 线', label: '龙渊高铁站' }
-]
+const Longyuan = longyuan
+// lead 多行文本: \n 转 <br>(编辑时直接回车即可换行)
+const leadHtml = longyuan.lead.replace(/\n/g, '<br>')
+// 数据化(原取自世界观与《龙渊城史》): 灾变年份 / 小蕉接管 / 地标之最
+const Facts = longyuan.facts
 </script>
 
 <style lang="less" scoped>

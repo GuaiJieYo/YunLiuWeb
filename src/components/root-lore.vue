@@ -9,7 +9,7 @@
             <div class="section-head" v-reveal>
                 <span class="eyebrow">The Universe</span>
                 <h2>云琉纪元</h2>
-                <p class="sub">从陨石灾变到星海远征 —— 这里是 YunLiuCraft 的世界观, 也是文明模拟的舞台</p>
+                <p class="sub">{{ Lore.sub }}</p>
             </div>
 
             <!-- 时间轴 -->
@@ -26,7 +26,7 @@
 
             <!-- 尾声 -->
             <div class="ending" v-reveal>
-                <p class="quote">"开拓时代的大幕已经拉开, <b>这片星系的故事, 由你来续写。</b>"</p>
+                <p class="quote" v-html="Lore.quote"></p>
                 <router-link class="btn-secondary" to="/history">
                     <i class="iconfont icon-folder"></i> 查看云琉编年史
                 </router-link>
@@ -37,40 +37,12 @@
 
 <script setup>
 import PixelCloud from './PixelCloud.vue'
+// 云琉纪元数据: 用本地管理工具(npm run admin)"首页"页签维护, quote 支持 <b> 标签
+import { lore } from '../data/home.json'
 
-// 世界观时间轴 · 取自 serverdoc《世界观》
-const Timeline = [
-    {
-        year: '2453',
-        title: '陨石灾变',
-        text: '12 月 11 日, 陨石雨袭击云棠河西星辰市, 撞击点附近出现神秘力量, 全国通讯中断 —— 旧时代就此落幕。'
-    },
-    {
-        year: '2454',
-        title: '家园重建',
-        text: '云棠联合救援局成立, 承诺五年内安置 1200 余万难民。面对质疑, 天督陆承影说: 我们没有"能不能", 只有"什么时候"。'
-    },
-    {
-        year: '2458',
-        title: '重逢之日',
-        text: '最后一批难民抵达新城, 五年承诺提前兑现。这一天被定为"云棠难民安置纪念日"。'
-    },
-    {
-        year: '2466',
-        title: '远征启航',
-        text: '地球远征舰队出发, 驶向未知的深空, 为人类寻找新的家园。'
-    },
-    {
-        year: '2508',
-        title: '云琉星系',
-        text: '舰队传来讯号: 新家园被发现! 星系代号 YL-35421, 三颗宜居行星命名为云琉一号、二号、三号。'
-    },
-    {
-        year: '2512',
-        title: '开拓时代',
-        text: '地球与云琉一号之间的跃迁门建成, "开拓时代"正式开始 —— 而你, 正是下一批抵达的开拓者。'
-    }
-]
+const Lore = lore
+// 世界观时间轴 · 数据化(原取自 serverdoc《世界观》)
+const Timeline = lore.timeline
 
 const cloudA = [
     [0, 1, 1, 0],

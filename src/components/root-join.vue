@@ -8,12 +8,12 @@
             </div>
             <PixelCloud class="d1" :pattern="cloudA" :size="12" :opacity=".14" />
             <PixelCloud class="d2" :pattern="cloudB" :size="10" :opacity=".09" />
-            <h2>准备好启程了吗?</h2>
-            <p>无需正版 · 无年龄限制 · 注册即玩。跃迁门已经打开 —— 选好你的落点, 龙渊的故事正等你落笔!</p>
+            <h2>{{ Join.title }}</h2>
+            <p>{{ Join.text }}</p>
             <small>
                 在游玩之前, 您需要先阅读我们的
-                <router-link to="/rule">群聊规则</router-link> 与
-                <router-link to="/rule">玩家条约</router-link>
+                <router-link to="/rule?doc=group">群聊规则</router-link> 与
+                <router-link to="/rule?doc=game">玩家条约</router-link>
             </small>
             <div class="actions">
                 <router-link class="btn-primary big" to="/community">
@@ -30,7 +30,10 @@
 <script setup>
 import PixelCloud from './PixelCloud.vue'
 import { SERVER } from '../config'
+// 文案数据: 用本地管理工具(npm run admin)"首页"页签维护
+import { join } from '../data/home.json'
 
+const Join = join
 const QQ = { num: SERVER.qqGroup, link: SERVER.qqGroupLink }
 
 const cloudA = [

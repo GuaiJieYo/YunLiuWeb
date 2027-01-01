@@ -42,7 +42,7 @@
 <script setup>
 import { computed } from 'vue'
 // 团队数据: 用本地管理工具(npm run admin)维护, 保存后 Vite 会自动热更新
-// 头像来源: 成员有 avatar 字段用之(本地上传或外链); 否则用 uuid 走 minotar.net
+// 头像规则: 填了 MCID → minotar API 实时(皮肤更新自动跟随); 手动上传(-upload 文件)或外链 → 直接使用
 import teamData from '../data/team.json'
 import avatarDefault from '/imgs/avatar-default.png'
 
@@ -50,8 +50,9 @@ const core = teamData.core
 const Groups = teamData.groups
 const total = computed(() => Groups.reduce((n, g) => n + g.members.length, 0) + 1)
 
+// 旧版"按 ID 抓取"落盘的快照( /imgs/avatars/{id}.png, 无 -upload 标记)一律忽略, 走 minotar 实时
 function avatarSrc(m) {
-    if (m.avatar) return m.avatar
+    if (m.avatar && !/^\/imgs\/avatars\/(?!.*-upload)/.test(m.avatar)) return m.avatar
     return 'https://minotar.net/helm/' + (m.uuid || m.id)
 }
 

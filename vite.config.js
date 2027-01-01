@@ -19,10 +19,20 @@ function gitVersion() {
     }
 }
 
+// 网站生日: 第一次 git commit 的时间戳(页脚"已安静运行 N 天"由此起算)
+function gitBirth() {
+    try {
+        return Number(execSync('git log --reverse --format=%ct', { encoding: 'utf8' }).split('\n')[0].trim()) * 1000
+    } catch {
+        return Date.now() // 无 git 环境: 从现在起算
+    }
+}
+
 // https://vitejs.dev/config/
 export default defineConfig({
     plugins: [vue()],
     define: {
-        __VERSION__: JSON.stringify(gitVersion())
+        __VERSION__: JSON.stringify(gitVersion()),
+        __SITE_BIRTH__: JSON.stringify(gitBirth())
     }
 })

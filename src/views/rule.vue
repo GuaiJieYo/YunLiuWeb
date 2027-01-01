@@ -19,8 +19,8 @@
             <div class="toc glass" v-reveal>
                 <p class="toc-title"><i class="iconfont icon-folder"></i>文档目录</p>
                 <ul ref="Folderel">
-                    <li @click="toggleDoc" class="active">1. 玩家条约</li>
-                    <li @click="toggleDoc">2. 群聊守则</li>
+                    <li v-for="(doc, i) in Docs" :key="doc.key" @click="switchDoc(doc.key)"
+                        :class="{ active: activeKey === doc.key }">{{ i + 1 }}. {{ doc.label }}</li>
                 </ul>
                 <div class="toc-divider"></div>
                 <p class="toc-title"><i class="iconfont icon-list"></i>章节</p>
@@ -37,16 +37,25 @@
 
 <script setup>
 import BackToTop from '../components/BackToTop.vue'
-import { ref, onMounted } from "vue"
+import { ref, computed, onMounted } from "vue"
+import { useRoute } from "vue-router"
 import markdownIt from "markdown-it"
 import { useToast } from 'vue-toast-notification'
 import '../styles/markdown.less'
+// 文档目录数据: 用本地管理工具(npm run admin)"条约"页签维护(可新增文档)
+import rulesData from '../data/rules.json'
+
+const route = useRoute()
+const Docs = rulesData
 
 let Mdcontent = ref(`<h1>文档读取中...</h1><div class="iconfont icon-loader" style="width: fit-content;margin: 10px auto;font-size: 3rem;color:var(--c-text-3);animation: Roate 2.5s infinite linear;"></div>`)
 let toclist = ref([])
 let Folderel = ref(null)
 let IsLoaded = ref(true)
-let Docname = 'Game' // 默认展示玩家条约(Game); 群聊守则为(Group)
+// 当前文档 key: 支持 /rule?doc=group 深链(首页"群聊规则/玩家条约"直达), 缺省为第一篇
+const validKey = Docs.some(d => d.key === route.query.doc) ? route.query.doc : Docs[0]?.key
+const activeKey = ref(validKey)
+const currentDoc = computed(() => Docs.find(d => d.key === activeKey.value) || Docs[0])
 let Txtlength = ref('')
 
 // 默认使Toast位于右上角
@@ -54,12 +63,14 @@ const Toast = useToast({ position: 'top-right', pauseOnHover: false })
 const Mdrender = new markdownIt()
 
 async function renderMarkdown() {
+    const doc = currentDoc.value
+    if (!doc) return
     // 显示Loader 清空toc列表
     toclist.value = []
     Mdcontent.value = `<h1>文档读取中...</h1><div class="iconfont icon-loader" style="width: fit-content;margin: 10px auto;font-size: 3rem;color:var(--c-text-3);animation: Roate 2.5s infinite linear;"></div>`
     IsLoaded.value = true
     // 异步加载文档文件
-    await fetch(`/rules/YunLiuCraft${Docname}Rules.md`)
+    await fetch(`/rules/${doc.file}`)
         .then(response => response.text())
         .then((data) => {
             Txtlength.value = `本篇文档约 ${Math.round(data.replace(/\n|\r/gi, "").length / 100) / 10}K 字`
@@ -82,20 +93,11 @@ function tocScrollTo(id) {
     document.querySelectorAll('.mdcontent > h2')[id].scrollIntoView({ behavior: 'smooth', block: "center" })
 }
 
-// 切换doc(默认玩家条约/Game, 与初始 active 项对应)
-function toggleDoc(e) {
-    if (e.target.classList == 'active') {
-        return
-    }
+// 切换文档(按 rules.json 的 key)
+function switchDoc(key) {
+    if (activeKey.value === key) return
     document.querySelector('.mdcontent').scrollIntoView(true, { behavior: 'smooth' })
-    Folderel.value.querySelector('.active').classList = ''
-    if (Docname == 'Game') {
-        Folderel.value.querySelectorAll('li')[1].classList = 'active'
-        Docname = 'Group'
-    } else {
-        Folderel.value.querySelectorAll('li')[0].classList = 'active'
-        Docname = 'Game'
-    }
+    activeKey.value = key
     renderMarkdown()
 }
 

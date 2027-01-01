@@ -5,7 +5,7 @@
             <div class="section-head" v-reveal>
                 <span class="eyebrow">Why YunLiuCraft</span>
                 <h2>我们的特色</h2>
-                <p class="sub">加入 YunLiuCraft, 你将会获得与其他服务器截然不同的体验</p>
+                <p class="sub">{{ FeatureSub }}</p>
             </div>
             <ul>
                 <li v-for="(item, index) in FeatureList" :key="index" v-reveal="{ delay: index * 60 }">
@@ -86,33 +86,11 @@ import { ref, computed } from 'vue'
 import PixelCloud from './PixelCloud.vue'
 // 玩法数据: 用本地管理工具(npm run admin)维护, 保存后 Vite 会自动热更新
 import games from '../data/games.json'
+// 特色与首页文案: 同样由管理工具"首页"页签维护
+import { features } from '../data/home.json'
 
-const FeatureList = [
-    {
-        title: '公平',
-        en: 'Fair',
-        text: '在这片土地上没有特权阶层。一套简明的法则保护着每个人的体验, 却从不以"规则"为名折断你的自由。',
-        icon: 'icon-fair'
-    },
-    {
-        title: '自由',
-        en: 'Freedom',
-        text: '生存者、生电佬、建筑师, 各自都能在这里找到活法。有野心和能力的开拓者, 甚至可以亲手建立并管理一座属于自己的城镇。',
-        icon: 'icon-world'
-    },
-    {
-        title: '和谐',
-        en: 'Harmony',
-        text: '城里的人处得像街坊: 聊的不止方块, 还有生活里的柴米油盐。倘若撞见恶意, 反馈系统与巡城的管理组随时为你出头。',
-        icon: 'icon-love'
-    },
-    {
-        title: '敬业',
-        en: 'Dedication',
-        text: '管理组是一群用爱发电的"市民", 他们耐心听取每一位旅人的意见, 不断打磨这座城的每一处细节。',
-        icon: 'icon-admins'
-    }
-]
+const FeatureList = features.items
+const FeatureSub = features.sub
 
 const active = ref(0)
 const current = computed(() => games[active.value])
