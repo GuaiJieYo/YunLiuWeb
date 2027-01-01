@@ -67,5 +67,13 @@ onUnmounted(() => {
     }
 
     &:active { transform: scale(.92); }
+
+    // 移动端: 贴边留距, 避开灵动岛与底部手势条
+    @media (max-width: 640px) {
+        bottom: 18px;
+        right: 16px;
+        width: 42px;
+        height: 42px;
+    }
 }
 </style>

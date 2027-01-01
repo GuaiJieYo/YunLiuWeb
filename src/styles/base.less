@@ -93,6 +93,21 @@ html.light {
 
 html { scroll-behavior: smooth; }
 
+// 页脚贴底保险: 无论页面内容多短, main 撑开剩余空间, footer 永远钉在视口底部
+#app {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+
+    > main {
+        flex: 1 0 auto;
+    }
+
+    > footer {
+        flex-shrink: 0;
+    }
+}
+
 body {
     font-family: var(--font-stack);
     background: var(--c-bg);
@@ -298,6 +313,40 @@ html.theme-fade {
 // loader 旋转动画
 @keyframes Roate {
     to { transform: rotate(360deg); }
+}
+
+// ---------- Toast 提示主题化(封禁列表/反馈等页面的右上角弹窗) ----------
+// 覆盖 vue-toast-notification 默认样式(v-toast 前缀), 与云琉云母玻璃设计系统对齐
+.v-toast {
+    // 右上角弹窗: 避开灵动岛导航
+    &.v-toast--top { padding-top: 84px; }
+}
+
+.v-toast__item {
+    background: var(--glass-strong) !important;
+    color: var(--c-text) !important;
+    border: 1px solid var(--c-line-strong);
+    border-left-width: 3px;
+    border-radius: var(--r-md) !important;
+    box-shadow: var(--shadow-lg) !important;
+    opacity: 1;
+    backdrop-filter: var(--blur);
+    -webkit-backdrop-filter: var(--blur);
+    overflow: hidden;
+
+    // 类型色条: 左侧细胶囊, 琥珀主调
+    &.v-toast__item--warning { border-left-color: var(--c-accent) !important; }
+    &.v-toast__item--error { border-left-color: #ef4444 !important; }
+    &.v-toast__item--success { border-left-color: var(--c-green) !important; }
+    &.v-toast__item--info { border-left-color: var(--c-text-2) !important; }
+}
+
+.v-toast__text {
+    color: var(--c-text-2) !important;
+    font-family: var(--font-stack);
+    font-size: .92rem !important;
+    line-height: 1.6 !important;
+    padding: .6em 1.1em !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

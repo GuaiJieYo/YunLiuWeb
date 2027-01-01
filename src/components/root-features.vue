@@ -84,6 +84,8 @@
 <script setup>
 import { ref, computed } from 'vue'
 import PixelCloud from './PixelCloud.vue'
+// 玩法数据: 用本地管理工具(npm run admin)维护, 保存后 Vite 会自动热更新
+import games from '../data/games.json'
 
 const FeatureList = [
     {
@@ -112,74 +114,6 @@ const FeatureList = [
     }
 ]
 
-// 玩法列表(点击切换) · 文案以"城中人"视角书写 · 素材取自 serverdoc 玩法教程
-const games = [
-    {
-        title: '文明模拟',
-        soon: true
-    },
-    {
-        title: '粘液科技',
-        img: '/imgs/slimefun.jpg',
-        info: '城郊的工业区昼夜不熄: 从一台矿物筛选机起步, 把流水线一路铺到全自动工厂。蕉币在传送带尽头哗哗作响 —— 龙渊城的每一份订单, 都在等一位肯钻研的工程师。'
-    },
-    {
-        title: '龙渊城',
-        img: '/imgs/longyuan.jpg',
-        info: '2453 年灾变的尘埃落定后, 幸存者们在这片灾缘之地建起了新城。登上龙渊塔俯瞰全城, 去西街听一段旧事, 到璎珞湖畔看孔灯浮空 —— 这座城 24 小时不眠, 只差你这位新邻居。'
-    },
-    {
-        title: '星露谷田园',
-        img: '/imgs/starvalley.jpg',
-        info: '城外有一片不受灾变惊扰的田园: 春种秋收, 临溪垂钓, 把收获做成一桌好菜寄给朋友。季节在变, 作物也跟着翻页 —— 记得给冬天留一间温室。'
-    },
-    {
-        title: '公会与公会战',
-        info: '在西街贴一张招募告示, 或者直接投奔别人的商队。公会签到、神石与 BUFF 一应俱全; 每周六 19:00, 竞技场的战鼓会准时为赛季公会战敲响。',
-        keywords: ['公会城', '公会神石', '赛季公会战', '每周六 19:00']
-    },
-    {
-        title: '领地与家园',
-        info: '一把木锄, 两枚标记, 就能在云琉一号圈出属于你的地皮。权限由你亲手划定 —— 门后的世界, 只邀请你想邀请的人。',
-        keywords: ['木锄圈地', '领地权限', '专属家园']
-    },
-    {
-        title: '载具系统',
-        info: '瓷溪川小镇旁的 4S 店里, 奇利汽车的各式载具明码标价。加满油出发, 让引擎声盖过整条公路 —— 飞机需要一段足够长的跑道, 起飞时记得抬头。',
-        keywords: ['奇利汽车', '油量管理', '可以起飞的飞机']
-    },
-    {
-        title: '精英怪与副本',
-        info: '大地深处不时传来躁动 —— 精英怪正在世界各处刷新, 点击追踪即可寻迹而至。带上伙伴闯进副本传送门, 精英币和战利品都在深渊尽头等你。',
-        keywords: ['点击追踪', '冒险者公会', '竞技场', '精英币']
-    },
-    {
-        title: '技能成长',
-        info: '每一次挖掘、耕作与战斗, 都会被这片土地记住。在不同的领域里积累成长、解锁专属技能 —— 你的每一分耕耘, 都会变成看得见的力量。',
-        keywords: ['多领域成长', '专属技能']
-    },
-    {
-        title: '四季流转',
-        info: '这里的春天会开花, 冬天会落雪封河。树叶的颜色随季节变换, 农田的日历也跟着翻页 —— 在云琉一号, 时间是真实的。',
-        keywords: ['真实季节', '落叶与降雪', '与种植联动']
-    },
-    {
-        title: '龙渊轨道',
-        info: '高铁站 5 台 8 线, 环形轨道绕城而行。考取建设许可后, 你甚至可以规划一条自己的线路 —— 把站点, 设在你的家门口。',
-        keywords: ['MTR 铁路', '自主规划线路', '5 台 8 线']
-    },
-    {
-        title: '商市与仓库',
-        info: '商场、金融中心与箱子商店串起全城经济: 摆摊、收购、囤货, 让蕉币在你手里活起来。仓库系统帮你看好每一箱家当。',
-        keywords: ['箱子商店', '仓库系统', '蕉币经济']
-    },
-    {
-        title: '龙渊生活',
-        info: '酿造一杯气泡饮, 在红包雨里手气最佳, 点一首歌给全城听, 换上 seasonal 称号与皮肤……文明之外, 生活自有它的热闹。',
-        keywords: ['饮料酿造', '红包与点歌', '称号皮肤']
-    }
-]
-
 const active = ref(0)
 const current = computed(() => games[active.value])
 // 文字舞台上的巨型编号水印
@@ -202,6 +136,12 @@ const cloudB = [
     max-width: 1200px;
     margin: 0 auto;
     padding: 104px 24px 40px;
+
+    @media (max-width: 640px) {
+        padding: 64px 18px 24px;
+
+        ul { margin-top: 32px; }
+    }
 
     ul {
         margin-top: 56px;
@@ -283,12 +223,20 @@ const cloudB = [
     margin: 0 auto;
     padding: 104px 24px;
 
+    @media (max-width: 640px) {
+        padding: 64px 18px;
+    }
+
     .switcher {
         margin-top: 56px;
         display: grid;
         grid-template-columns: 250px 1fr;
         gap: 28px;
         align-items: stretch;
+
+        @media (max-width: 640px) {
+            margin-top: 32px;
+        }
     }
 
     // 玩法列表
@@ -297,13 +245,16 @@ const cloudB = [
         flex-direction: column;
         gap: 10px;
         // 玩法众多: 限高与舞台齐平, 内部滚动
+        // 滚动条隐藏, 用上下渐隐遮罩暗示"还能继续滚"
         max-height: 460px;
         overflow-y: auto;
         padding: 2px 2px 2px 0;
-        scrollbar-width: thin;
+        scrollbar-width: none;
+        // 上下渐隐: 内容滚出边界时像雾一样散去, 代替滚动条的提示功能
+        -webkit-mask-image: linear-gradient(to bottom, transparent, #000 5%, #000 95%, transparent);
+        mask-image: linear-gradient(to bottom, transparent, #000 5%, #000 95%, transparent);
 
-        &::-webkit-scrollbar { width: 6px; }
-        &::-webkit-scrollbar-thumb { background: var(--c-line-strong); border-radius: 999px; }
+        &::-webkit-scrollbar { display: none; }
 
         button {
             position: relative;

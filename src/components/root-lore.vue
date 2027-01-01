@@ -152,6 +152,7 @@ const cloudB = [
         li {
             position: relative;
             padding-top: 8px;
+            transition: transform .35s var(--ease-island);
 
             // 连接线: 节点之间的星路
             &::before {
@@ -173,6 +174,7 @@ const cloudB = [
                 letter-spacing: -.02em;
                 color: var(--c-accent);
                 font-variant-numeric: tabular-nums;
+                transition: transform .35s var(--ease-island);
             }
 
             .node {
@@ -183,6 +185,7 @@ const cloudB = [
                 border-radius: 50%;
                 background: var(--c-accent);
                 box-shadow: 0 0 0 4px var(--hover-tint);
+                transition: transform .35s var(--ease-island), box-shadow .35s;
             }
 
             h3 {
@@ -195,6 +198,17 @@ const cloudB = [
                 font-size: .86rem;
                 line-height: 1.75;
                 color: var(--c-text-2);
+            }
+
+            // hover: 节点点亮扩散, 整张卡片像被星光照亮一样浮起
+            &:hover {
+                transform: translateY(-6px);
+
+                .year { transform: scale(1.06); }
+                .node {
+                    transform: scale(1.5);
+                    box-shadow: 0 0 0 7px var(--hover-tint), 0 0 18px var(--c-accent);
+                }
             }
         }
     }

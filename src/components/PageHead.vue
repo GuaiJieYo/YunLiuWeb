@@ -69,5 +69,13 @@ defineProps({
         line-height: 1.8;
         color: var(--c-text-2);
     }
+
+    // 移动端: 头部收薄, 留更多空间给正文
+    @media (max-width: 640px) {
+        padding: 110px 18px 38px;
+
+        h1 { font-size: 1.75rem; }
+        p { font-size: .92rem; margin-top: 10px; }
+    }
 }
 </style>

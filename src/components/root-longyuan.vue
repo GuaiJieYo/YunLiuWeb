@@ -145,10 +145,14 @@ const Facts = [
     @media (max-width: 720px) {
         min-height: 560px;
 
+        .inner { padding: 72px 20px; }
+
         .content .facts {
             grid-template-columns: repeat(2, auto);
             gap: 18px 40px;
         }
+
+        .content .btn-secondary { margin-top: 26px; }
     }
 }
 </style>

@@ -141,12 +141,21 @@ function resetForm() {
     max-width: 760px;
     margin: 0 auto;
     padding: 64px 24px 96px;
+
+    @media (max-width: 640px) {
+        padding: 40px 16px 72px;
+    }
 }
 
 .form {
     padding: 36px 34px;
     border: 1px solid var(--c-line);
     border-radius: var(--r-lg);
+
+    @media (max-width: 640px) {
+        padding: 26px 18px;
+        border-radius: var(--r-md);
+    }
 
     .field {
         &+.field { margin-top: 22px; }

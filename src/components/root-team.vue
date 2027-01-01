@@ -3,14 +3,13 @@
         <div class="section-head" v-reveal>
             <span class="eyebrow">Team</span>
             <h2>我们的团队</h2>
-            <p class="sub">27 名成员 · 用爱发电 · 皮肤头像来自 minotar.net</p>
+            <p class="sub">{{ total }} 名成员 · 用爱发电 · 皮肤头像来自 minotar.net</p>
         </div>
 
         <!-- 核心成员 -->
         <div class="core" v-reveal>
             <div class="core-card glass">
-                <img class="avatar" v-lazy="'https://minotar.net/helm/' + core.uuid" :alt="core.id"
-                    @error="onAvatarError">
+                <img class="avatar" v-lazy="avatarSrc(core)" :alt="core.id" @error="onAvatarError">
                 <div class="info">
                     <span class="role">Founder · 服主</span>
                     <h3>{{ core.name }}</h3>
@@ -29,8 +28,7 @@
                 </div>
                 <ul class="chips">
                     <li v-for="m in g.members" :key="m.id" :title="m.name || m.id">
-                        <img v-lazy="'https://minotar.net/helm/' + m.uuid" :alt="m.id" loading="lazy"
-                            @error="onAvatarError">
+                        <img v-lazy="avatarSrc(m)" :alt="m.id" loading="lazy" @error="onAvatarError">
                         <span>{{ m.name || m.id }}</span>
                     </li>
                 </ul>
@@ -42,10 +40,22 @@
 </template>
 
 <script setup>
-// 名单来源: serverdoc《服务器团队成员(截止至2026年7月31日)》
-// 头像来自 minotar.net; 加载失败(minotar 不可达/离线服查不到)时回退本地像素云默认头像
+import { computed } from 'vue'
+// 团队数据: 用本地管理工具(npm run admin)维护, 保存后 Vite 会自动热更新
+// 头像来源: 成员有 avatar 字段用之(本地上传或外链); 否则用 uuid 走 minotar.net
+import teamData from '../data/team.json'
 import avatarDefault from '/imgs/avatar-default.png'
 
+const core = teamData.core
+const Groups = teamData.groups
+const total = computed(() => Groups.reduce((n, g) => n + g.members.length, 0) + 1)
+
+function avatarSrc(m) {
+    if (m.avatar) return m.avatar
+    return 'https://minotar.net/helm/' + (m.uuid || m.id)
+}
+
+// 头像加载失败(minotar 不可达/离线服查不到)时回退本地像素云默认头像
 function onAvatarError(e) {
     const img = e.target
     if (!img.dataset.fallback) {
@@ -53,72 +63,6 @@ function onAvatarError(e) {
         img.src = avatarDefault
     }
 }
-
-const core = {
-    id: 'BananaQwQ',
-    name: '你的小蕉呀',
-    uuid: 'a00f79d6057e41e6bd737800d1bca7ec',
-    bio: '云琉世界创始人。2019 年从 10 岁时的第一个服务器起步, 历经 BFC、一周目、四年停服, 到 2026 年带领团队打赢"复活赛"—— 四年坚守, 只为把一个温馨的服务器交到玩家手上。'
-}
-
-const Groups = [
-    {
-        name: '技术组',
-        members: [
-            { id: 'MSDNicrosoft', uuid: 'MSDNicrosoft' },
-            { id: 'GuaiJie', name: '怪杰', uuid: 'GuaiJie' },
-            { id: 'Yun_mo_an', name: '云默安', uuid: 'Yun_mo_an' },
-            { id: 'QingzhengLuyu', name: '清蒸鲈鱼', uuid: 'MHF_Steve' },
-            { id: 'HiTech0926', uuid: 'MHF_Steve' }
-        ]
-    },
-    {
-        name: '生存组',
-        members: [
-            { id: 'WojiaoLiuyue', name: '我叫六月', uuid: 'MHF_Steve' },
-            { id: 'YLC0704', name: '星思', uuid: 'MHF_Steve' },
-            { id: 'bilibili_jieke', name: 'Jack', uuid: 'MHF_Steve' },
-            { id: 'awashen', name: 'shen', uuid: 'MHF_Steve' }
-        ]
-    },
-    {
-        name: '建筑组',
-        members: [
-            { id: 'DDMTDXW', uuid: 'MHF_Steve' },
-            { id: 'Young2023', name: 'Young', uuid: 'MHF_Steve' },
-            { id: 'Deep2023', name: 'Deep', uuid: 'MHF_Steve' },
-            { id: 'DFish2023', name: 'DFish', uuid: 'MHF_Steve' },
-            { id: 'KING2023', name: 'KING', uuid: 'MHF_Steve' }
-        ]
-    },
-    {
-        name: '策划组',
-        members: [
-            { id: 'StarTie233', uuid: 'MHF_Steve' },
-            { id: 'Ak1Towa', name: '千秋', uuid: 'MHF_Steve' },
-            { id: 'Asaba_Kureha', name: '暮白', uuid: 'MHF_Steve' }
-        ]
-    },
-    {
-        name: '宣传组',
-        members: [
-            { id: 'lizhimo', name: '帅气默哥', uuid: 'MHF_Steve' },
-            { id: 'XiaoQu2022', name: '小趣', uuid: 'MHF_Steve' }
-        ]
-    },
-    {
-        name: '后勤组',
-        members: [
-            { id: 'Jared2021', uuid: 'MHF_Steve' },
-            { id: 's_weswer', name: '三味书屋', uuid: 'MHF_Steve' },
-            { id: 'tian_qi_', name: '天启', uuid: 'MHF_Steve' },
-            { id: 'SuXuan_Dev', name: 'HF', uuid: 'MHF_Steve' },
-            { id: 'dada_qwq', uuid: 'MHF_Steve' },
-            { id: 'MontionBlur', name: '月光水含', uuid: 'MHF_Steve' },
-            { id: 'Admire_Link', name: 'Admire思慕', uuid: 'MHF_Steve' }
-        ]
-    }
-]
 </script>
 
 <style lang="less" scoped>
@@ -187,6 +131,25 @@ const Groups = [
         }
     }
 
+    // 移动端: 服主大卡改纵向, 头像居中
+    @media (max-width: 640px) {
+        .core .core-card {
+            flex-direction: column;
+            text-align: center;
+            padding: 28px 20px;
+            gap: 16px;
+
+            .avatar {
+                width: 72px;
+                height: 72px;
+            }
+
+            .info p { font-size: .9rem; }
+
+            .deco { font-size: 5rem; right: -10px; bottom: -12px; }
+        }
+    }
+
     // 职能分组
     .groups {
         margin-top: 44px;
@@ -249,11 +212,15 @@ const Groups = [
                 border-radius: 999px;
                 background: var(--c-surface-2);
                 cursor: default;
-                transition: border-color .2s, transform .2s var(--ease);
+                transition: border-color .2s, transform .3s var(--ease-island), background .2s;
 
                 &:hover {
                     border-color: var(--c-accent);
-                    transform: translateY(-2px);
+                    background: var(--hover-tint);
+                    transform: translateY(-4px) rotate(-1.5deg);
+
+                    img { transform: scale(1.18) rotate(8deg); }
+                    span { color: var(--c-text); }
                 }
 
                 img {
@@ -262,6 +229,7 @@ const Groups = [
                     image-rendering: pixelated;
                     border-radius: 50%;
                     background: var(--c-surface);
+                    transition: transform .3s var(--ease-island);
                 }
 
                 span {
@@ -269,6 +237,7 @@ const Groups = [
                     font-weight: 500;
                     color: var(--c-text-2);
                     white-space: nowrap;
+                    transition: color .2s;
                 }
             }
         }

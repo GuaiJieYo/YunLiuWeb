@@ -125,53 +125,76 @@ const List = [
         }
 
         a {
+            position: relative;
             display: block;
             padding: 5px 0;
             font-size: .95rem;
             color: var(--c-text-2);
-            transition: color .2s;
+            transition: color .2s, transform .3s var(--ease-island);
+
+            // hover 前缀: 一个小箭头从左侧滑入护送视线
+            &::before {
+                content: '›';
+                position: absolute;
+                left: -12px;
+                opacity: 0;
+                color: var(--c-accent);
+                font-weight: 700;
+                transition: opacity .2s, left .3s var(--ease-island);
+            }
 
             .ext {
                 font-style: normal;
                 font-size: .8em;
                 margin-left: 3px;
                 opacity: .55;
+                transition: transform .3s var(--ease-island);
             }
 
-            &:hover { color: var(--c-accent); }
+            &:hover {
+                color: var(--c-accent);
+                transform: translateX(3px);
+
+                &::before { opacity: 1; left: -10px; }
+                .ext { transform: translate(2px, -2px); }
+            }
         }
 
-        .social {
-            display: flex;
-            gap: 18px;
+            .social {
+                display: flex;
+                gap: 18px;
 
-            a {
-                display: block;
-                padding: 0;
+                a {
+                    display: block;
+                    padding: 0;
 
-                i {
-                    font-size: 1.6rem;
-                    color: var(--c-text-2);
-                    transition: color .2s, transform .2s var(--ease);
+                    i {
+                        font-size: 1.6rem;
+                        color: var(--c-text-2);
+                        transition: color .2s, transform .3s var(--ease-island);
 
-                    &:hover {
-                        color: var(--c-text);
-                        transform: translateY(-2px);
+                        &:hover {
+                            color: var(--c-text);
+                            transform: translateY(-3px) rotate(-6deg);
+                        }
+                    }
+
+                    img {
+                        display: block;
+                        margin-top: 8px;
+                        width: 92px;
+                        border-radius: 8px;
+                        border: 1px solid var(--c-line);
+                        transition: border-color .2s, transform .3s var(--ease-island), box-shadow .3s;
+
+                        &:hover {
+                            border-color: var(--c-line-strong);
+                            transform: translateY(-5px) rotate(-1deg);
+                            box-shadow: var(--shadow-sm);
+                        }
                     }
                 }
-
-                img {
-                    display: block;
-                    margin-top: 8px;
-                    width: 92px;
-                    border-radius: 8px;
-                    border: 1px solid var(--c-line);
-                    transition: border-color .2s;
-
-                    &:hover { border-color: var(--c-line-strong); }
-                }
             }
-        }
     }
 
     .bottom {

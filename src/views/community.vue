@@ -80,7 +80,10 @@ import { SERVER } from '../config'
     .big {
         font-size: 2.2rem;
         color: var(--c-accent);
+        transition: transform .35s var(--ease-island);
     }
+
+    &:hover .big { transform: scale(1.16) rotate(-6deg); }
 
     h2 {
         margin-top: 14px;

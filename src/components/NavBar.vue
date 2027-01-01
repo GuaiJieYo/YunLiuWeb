@@ -224,17 +224,35 @@ header {
         @media (max-width: 860px) { display: none; }
 
         a {
+            position: relative;
             padding: 8px 12px;
             font-size: .95rem;
             font-weight: 500;
             color: var(--c-text-2);
             border-radius: var(--r-sm);
-            transition: color .2s, background .2s;
+            transition: color .2s, background .2s, transform .3s var(--ease-island);
             cursor: pointer;
+
+            // hover 时底部胶囊从中间长出, 像一颗琥珀种子发芽
+            &::after {
+                content: '';
+                position: absolute;
+                left: 50%;
+                bottom: 3px;
+                width: 0;
+                height: 3px;
+                border-radius: 999px;
+                background: var(--c-accent);
+                transform: translateX(-50%);
+                transition: width .3s var(--ease-island);
+            }
 
             &:hover {
                 color: var(--c-text);
                 background: var(--hover-tint);
+                transform: translateY(-1px);
+
+                &::after { width: 55%; }
             }
         }
 

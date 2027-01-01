@@ -1,0 +1,164 @@
+{
+    "core": {
+        "id": "BananaQwQ",
+        "name": "你的小蕉呀",
+        "uuid": "a00f79d6057e41e6bd737800d1bca7ec",
+        "bio": "云琉世界创始人。2019 年从 10 岁时的第一个服务器起步, 历经 BFC、一周目、四年停服, 到 2026 年带领团队打赢\"复活赛\"—— 四年坚守, 只为把一个温馨的服务器交到玩家手上。"
+    },
+    "groups": [
+        {
+            "name": "技术组",
+            "members": [
+                {
+                    "id": "MSDNicrosoft",
+                    "uuid": "MSDNicrosoft"
+                },
+                {
+                    "id": "GuaiJie",
+                    "name": "怪杰",
+                    "uuid": "GuaiJie"
+                },
+                {
+                    "id": "Yun_mo_an",
+                    "name": "云默安",
+                    "uuid": "Yun_mo_an"
+                },
+                {
+                    "id": "QingzhengLuyu",
+                    "name": "清蒸鲈鱼",
+                    "uuid": "MHF_Steve"
+                },
+                {
+                    "id": "HiTech0926",
+                    "uuid": "MHF_Steve"
+                }
+            ]
+        },
+        {
+            "name": "生存组",
+            "members": [
+                {
+                    "id": "WojiaoLiuyue",
+                    "name": "我叫六月",
+                    "uuid": "MHF_Steve"
+                },
+                {
+                    "id": "YLC0704",
+                    "name": "星思",
+                    "uuid": "MHF_Steve"
+                },
+                {
+                    "id": "bilibili_jieke",
+                    "name": "Jack",
+                    "uuid": "MHF_Steve"
+                },
+                {
+                    "id": "awashen",
+                    "name": "shen",
+                    "uuid": "MHF_Steve"
+                }
+            ]
+        },
+        {
+            "name": "建筑组",
+            "members": [
+                {
+                    "id": "DDMTDXW",
+                    "uuid": "MHF_Steve"
+                },
+                {
+                    "id": "Young2023",
+                    "name": "Young",
+                    "uuid": "MHF_Steve"
+                },
+                {
+                    "id": "Deep2023",
+                    "name": "Deep",
+                    "uuid": "MHF_Steve"
+                },
+                {
+                    "id": "DFish2023",
+                    "name": "DFish",
+                    "uuid": "MHF_Steve"
+                },
+                {
+                    "id": "KING2023",
+                    "name": "KING",
+                    "uuid": "MHF_Steve"
+                }
+            ]
+        },
+        {
+            "name": "策划组",
+            "members": [
+                {
+                    "id": "StarTie233",
+                    "uuid": "MHF_Steve"
+                },
+                {
+                    "id": "Ak1Towa",
+                    "name": "千秋",
+                    "uuid": "MHF_Steve"
+                },
+                {
+                    "id": "Asaba_Kureha",
+                    "name": "暮白",
+                    "uuid": "MHF_Steve"
+                }
+            ]
+        },
+        {
+            "name": "宣传组",
+            "members": [
+                {
+                    "id": "lizhimo",
+                    "name": "帅气默哥",
+                    "uuid": "MHF_Steve"
+                },
+                {
+                    "id": "XiaoQu2022",
+                    "name": "小趣",
+                    "uuid": "MHF_Steve"
+                }
+            ]
+        },
+        {
+            "name": "后勤组",
+            "members": [
+                {
+                    "id": "Jared2021",
+                    "uuid": "MHF_Steve"
+                },
+                {
+                    "id": "s_weswer",
+                    "name": "三味书屋",
+                    "uuid": "MHF_Steve"
+                },
+                {
+                    "id": "tian_qi_",
+                    "name": "天启",
+                    "uuid": "MHF_Steve"
+                },
+                {
+                    "id": "SuXuan_Dev",
+                    "name": "HF",
+                    "uuid": "MHF_Steve"
+                },
+                {
+                    "id": "dada_qwq",
+                    "uuid": "MHF_Steve"
+                },
+                {
+                    "id": "MontionBlur",
+                    "name": "月光水含",
+                    "uuid": "MHF_Steve"
+                },
+                {
+                    "id": "Admire_Link",
+                    "name": "Admire思慕",
+                    "uuid": "MHF_Steve"
+                }
+            ]
+        }
+    ]
+}

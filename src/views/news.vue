@@ -40,7 +40,7 @@
                     <span class="num">02</span>
                     <div>
                         <h2>云琉编年史</h2>
-                        <span class="range">2026.08.06 重启开服 —— 新的历史, 从这里开始写起</span>
+                        <span class="range">从 2019 年 10 岁的第一个服务器, 到 2026 年打赢复活赛 —— 四个章节, 一部玩家亲手写下的史诗</span>
                     </div>
                 </div>
 
@@ -87,38 +87,9 @@
 <script setup>
 import PageHead from '../components/PageHead.vue'
 import { SERVER } from '../config'
-
-// 资讯来源: serverdoc《服务器新闻》· 只记录 2026.08.06 重启开服之后的事 · 按时间倒序
-const News = [
-    {
-        date: '2026 · 08 · 06',
-        type: 'open',
-        typeName: '开服',
-        title: '云琉世界正式重启!',
-        text: '沉寂四年的服务器在 20:00 准时重启, QQ 群瞬间沸腾 —— 众玩家感慨"打赢复活赛"。活跃度与群氛围均已超越一周目常规水平, 云琉世界正式进入新纪元。'
-    },
-    {
-        date: '未来',
-        type: 'next',
-        typeName: '预告',
-        title: '服务器升级至 1.21.11',
-        text: '服务器版本将从 1.20.1 升级至 1.21.11, 继续打磨性能与玩法体验, 为接下来的冒险做好铺垫。',
-        soon: true
-    }
-]
-
-// 编年史来源: serverdoc《云琉历史》· 只收录 2026.08.06 重启开服起的记录
-const Chapters = [
-    {
-        id: 'ch-new',
-        name: '新纪元',
-        range: '2026.08.06 起 · 重启之后',
-        events: [
-            { when: '2026.08.06', title: '云琉世界重启!', highlight: true, text: '停服整整四年后, 服务器于 20:00 准时重启。QQ 群沸腾, 玩家感慨"打赢复活赛" —— 沉寂四年的云琉世界正式进入新纪元。' },
-            { when: '未来', title: '版本升级 1.21.11', text: '服务器将升级至 1.21.11, 继续打磨性能与玩法体验 —— 这里的故事, 由每一位玩家继续创造。' }
-        ]
-    }
-]
+// 内容数据: 用本地管理工具(npm run admin)维护, 保存后 Vite 会自动热更新
+import News from '../data/news.json'
+import Chapters from '../data/chapters.json'
 
 function goCh(id) {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
@@ -130,6 +101,10 @@ function goCh(id) {
     max-width: 1000px;
     margin: 0 auto;
     padding: 64px 24px 96px;
+
+    @media (max-width: 640px) {
+        padding: 44px 16px 72px;
+    }
 }
 
 // 两个大区块
@@ -192,6 +167,9 @@ function goCh(id) {
         border-color: var(--c-line-strong);
         transform: translateX(5px) scale(1.008);
         box-shadow: var(--shadow-sm);
+
+        .date { color: var(--c-accent); }
+        .tag { transform: scale(1.06); }
     }
 
     // 预告条目: 虚线框 + 深空底
@@ -215,6 +193,7 @@ function goCh(id) {
             color: var(--c-text-3);
             font-variant-numeric: tabular-nums;
             white-space: nowrap;
+            transition: color .25s;
         }
 
         .tag {
@@ -225,6 +204,7 @@ function goCh(id) {
             border-radius: 999px;
             color: var(--c-on-accent);
             background: var(--c-accent);
+            transition: transform .3s var(--ease-island);
 
             &.tech, &.promo, &.test { background: var(--c-text-3); }
             &.rule, &.wiki, &.reform { background: var(--c-text-2); }
@@ -343,6 +323,7 @@ function goCh(id) {
         li {
             position: relative;
             padding: 0 0 26px 26px;
+            transition: transform .3s var(--ease-island);
 
             // 时间轴节点
             &::before {
@@ -355,9 +336,17 @@ function goCh(id) {
                 border-radius: 50%;
                 background: var(--c-accent);
                 box-shadow: 0 0 0 4px var(--hover-tint);
+                transition: transform .3s var(--ease-island), box-shadow .3s;
             }
 
             &:last-child { padding-bottom: 0; }
+
+            // hover: 节点放大发光, 条目轻移
+            &:hover {
+                transform: translateX(4px);
+
+                &::before { transform: scale(1.35); box-shadow: 0 0 0 6px var(--hover-tint), 0 0 14px var(--c-accent); }
+            }
 
             .when {
                 display: inline-block;

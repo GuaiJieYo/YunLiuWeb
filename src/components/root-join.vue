@@ -47,6 +47,21 @@ const cloudB = [
 .join {
     padding: 40px 24px 120px;
 
+    // 移动端: 卡片收薄, 装饰云收进边角不挤文字
+    @media (max-width: 640px) {
+        padding: 24px 16px 80px;
+
+        .box {
+            padding: 52px 20px;
+            border-radius: var(--r-md);
+
+            .d1 { top: 14px; right: 18px; }
+            .d2 { bottom: 16px; left: 16px; }
+
+            p { font-size: .98rem; }
+        }
+    }
+
     .box {
         position: relative;
         max-width: 860px;

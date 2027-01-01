@@ -68,9 +68,15 @@ onUnmounted(() => clearInterval(timer))
     color: var(--c-text-2);
     backdrop-filter: var(--blur);
     -webkit-backdrop-filter: var(--blur);
-    transition: border-color .25s;
+    transition: border-color .25s, transform .3s var(--ease-island), box-shadow .3s;
 
-    &:hover { border-color: var(--c-line-strong); }
+    &:hover {
+        border-color: var(--c-line-strong);
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-sm);
+
+        .dot { transform: scale(1.3); }
+    }
 
     .dot {
         width: 9px;
@@ -78,6 +84,7 @@ onUnmounted(() => clearInterval(timer))
         border-radius: 50%;
         background: var(--c-text-3);
         flex-shrink: 0;
+        transition: transform .3s var(--ease-island);
     }
 
     .ver {
