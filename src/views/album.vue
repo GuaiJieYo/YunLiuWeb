@@ -60,12 +60,19 @@
                 <button v-if="cur.photos.length > 1" class="lb-nav prev" @click="step(-1)"
                     aria-label="上一张">‹</button>
                 <figure class="lb-stage">
-                    <img :src="cur.photos[viewer].src" :alt="cur.photos[viewer].title || ''">
+                    <!-- 缩放平移层: 滚轮/双指捏合缩放, 按住拖动平移, 双击放大还原 -->
+                    <div class="lb-zoom" @wheel="wheelZoom" @pointerdown="onPtrDown" @pointermove="onPtrMove"
+                        @pointerup="onPtrUp" @pointercancel="onPtrUp" @dblclick="onDbl" @click.stop
+                        @touchstart="onTouchStart" @touchmove="onTouchMove" @touchend="onTouchEnd">
+                        <img :src="cur.photos[viewer].src" :alt="cur.photos[viewer].title || ''"
+                            :style="zoomStyle" draggable="false">
+                    </div>
                     <figcaption v-if="cur.photos[viewer].title || cur.photos[viewer].text">
                         <b>{{ cur.photos[viewer].title }}</b>
                         <span>{{ cur.photos[viewer].text }}</span>
                     </figcaption>
-                    <span class="lb-num">{{ viewer + 1 }} / {{ cur.photos.length }}</span>
+                    <span class="lb-num">{{ viewer + 1 }} / {{ cur.photos.length }} · 滚轮缩放 · 拖动平移 ·
+                        双击放大</span>
                 </figure>
                 <button v-if="cur.photos.length > 1" class="lb-nav next" @click="step(1)"
                     aria-label="下一张">›</button>
@@ -104,6 +111,79 @@ function step(d) {
     viewer.value = (viewer.value + d + n) % n
 }
 
+/* ---------- 灯箱缩放平移 ---------- */
+// s 缩放倍数(1=适配窗口), x/y 平移量(相对中心, px)
+const zoom = ref({ s: 1, x: 0, y: 0 })
+const zoomStyle = computed(() => ({
+    transform: `translate(${zoom.value.x}px, ${zoom.value.y}px) scale(${zoom.value.s})`
+}))
+
+function resetZoom() {
+    zoom.value = { s: 1, x: 0, y: 0 }
+}
+
+// 锚点缩放通用数学: 保持锚点(鼠标/双指中点)在屏幕上不动
+function zoomAt(ns, mx, my, from = zoom.value) {
+    ns = Math.min(8, Math.max(1, ns))
+    if (ns === 1) return { s: 1, x: 0, y: 0 }
+    return {
+        s: ns,
+        x: mx - (mx - from.x) * (ns / from.s),
+        y: my - (my - from.y) * (ns / from.s)
+    }
+}
+
+// 鼠标位置 → 相对图片容器中心的坐标
+function anchor(e) {
+    const r = e.currentTarget.getBoundingClientRect()
+    return { mx: e.clientX - r.left - r.width / 2, my: e.clientY - r.top - r.height / 2 }
+}
+
+function wheelZoom(e) {
+    e.preventDefault()
+    const { mx, my } = anchor(e)
+    const k = e.deltaY < 0 ? 1.15 : 1 / 1.15
+    zoom.value = zoomAt(zoom.value.s * k, mx, my)
+}
+
+function onDbl(e) {
+    const z = zoom.value
+    if (z.s > 1) return resetZoom()
+    const { mx, my } = anchor(e)
+    zoom.value = zoomAt(2.5, mx, my)
+}
+
+// 按住拖动平移(pointer 事件统一鼠标/触屏单指)
+let dragOn = false, lastP = null
+function onPtrDown(e) {
+    if (e.button !== 0) return
+    dragOn = true
+    lastP = { x: e.clientX, y: e.clientY }
+    e.currentTarget.setPointerCapture(e.pointerId)
+}
+function onPtrMove(e) {
+    if (!dragOn) return
+    zoom.value = { s: zoom.value.s, x: zoom.value.x + e.clientX - lastP.x, y: zoom.value.y + e.clientY - lastP.y }
+    lastP = { x: e.clientX, y: e.clientY }
+}
+function onPtrUp() { dragOn = false }
+
+// 移动端双指捏合缩放(以两指中点为锚)
+const tDist = e => Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY)
+let pinch0 = null
+function onTouchStart(e) {
+    if (e.touches.length === 2) pinch0 = { d: tDist(e), z: { ...zoom.value } }
+}
+function onTouchMove(e) {
+    if (!pinch0 || e.touches.length !== 2) return
+    e.preventDefault()
+    const r = e.currentTarget.getBoundingClientRect()
+    const cx = (e.touches[0].clientX + e.touches[1].clientX) / 2 - r.left - r.width / 2
+    const cy = (e.touches[0].clientY + e.touches[1].clientY) / 2 - r.top - r.height / 2
+    zoom.value = zoomAt(pinch0.z.s * tDist(e) / pinch0.d, cx, cy, pinch0.z)
+}
+function onTouchEnd() { pinch0 = null }
+
 // 加载时读 hash 直接进入相册(#a-相册id)
 onMounted(() => {
     const m = /^#a-(.+)$/.exec(location.hash)
@@ -113,8 +193,8 @@ onMounted(() => {
     }
 })
 
-// 灯箱打开时锁住页面滚动, Esc 关闭, ←→ 切换
-watch(viewer, v => document.body.style.overflow = v !== null ? 'hidden' : '')
+// 灯箱打开时锁住页面滚动, Esc 关闭, ←→ 切换; 换图重置缩放
+watch(viewer, v => { document.body.style.overflow = v !== null ? 'hidden' : ''; resetZoom() })
 function onKey(e) {
     if (viewer.value === null) return
     if (e.key === 'Escape') viewer.value = null
@@ -357,6 +437,17 @@ onUnmounted(() => {
     display: flex;
     flex-direction: column;
     align-items: center;
+}
+
+/* 缩放平移层: touch-action 禁掉浏览器默认手势, 交给自写的捏合逻辑 */
+.lb-zoom {
+    touch-action: none;
+    cursor: grab;
+    user-select: none;
+
+    &:active {
+        cursor: grabbing;
+    }
 
     img {
         max-width: 100%;
@@ -364,25 +455,26 @@ onUnmounted(() => {
         object-fit: contain;
         border-radius: 10px;
         box-shadow: 0 24px 70px rgba(0, 0, 0, .5);
+        will-change: transform;
+    }
+}
+
+.lb-stage figcaption {
+    margin-top: 16px;
+    text-align: center;
+    color: #fff;
+    max-width: 720px;
+
+    b {
+        font-size: 1.02rem;
     }
 
-    figcaption {
-        margin-top: 16px;
-        text-align: center;
-        color: #fff;
-        max-width: 720px;
-
-        b {
-            font-size: 1.02rem;
-        }
-
-        span {
-            display: block;
-            margin-top: 6px;
-            font-size: .88rem;
-            opacity: .8;
-            line-height: 1.6;
-        }
+    span {
+        display: block;
+        margin-top: 6px;
+        font-size: .88rem;
+        opacity: .8;
+        line-height: 1.6;
     }
 }
 
