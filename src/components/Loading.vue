@@ -43,6 +43,14 @@ onMounted(() => {
         height: 86px;
         object-fit: contain;
         animation: Float 2.4s ease-in-out infinite;
+        transition: filter .45s var(--ease);
+    }
+
+    // 亮色白底: 香蕉云加暖投影, 与主题一起过渡
+    html.light & {
+        .logo {
+            filter: drop-shadow(0 2px 8px rgba(120, 90, 40, .22));
+        }
     }
 
     .Text {

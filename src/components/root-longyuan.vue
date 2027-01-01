@@ -6,12 +6,12 @@
 
         <div class="inner">
             <div class="content" v-reveal="{ delay: 80 }">
-                <span class="eyebrow">Capital City · 原创主城</span>
+                <span class="eyebrow">The City · 灾缘之城</span>
                 <h2>龙渊城</h2>
                 <p class="lead">
-                    七版蓝图, 从模仿走向原创 ——
-                    国风与赛博在此交融: <b>西街</b>的烟火、<b>瓷溪川</b>的陶韵、<b>竞技场</b>的呐喊、<b>环球市场</b>的喧嚣……
-                    这座城不只是背景板, 每一栋建筑都有真实功能。
+                    2453 年的陨石雨吞没了星辰市, 神秘力量在灾区四散 —— 而龙渊城, 恰好生长在灾区的边界上, 替幸存者们收容乡愁。
+                    老城的瓷韵与新城的霓虹在此相拥: <b>西街</b>的烟火、<b>瓷溪川</b>的陶语、<b>竞技场</b>的战鼓、<b>璎珞湖</b>的孔灯……
+                    这座城 24 小时不眠, 而它的下一章, 由你执笔。
                 </p>
 
                 <ul class="facts">
@@ -32,10 +32,12 @@
 <script setup>
 import { SERVER } from '../config'
 
+// 数据取自世界观与《龙渊城史》: 灾变年份 / 小蕉接管 / 地标之最
 const Facts = [
-    { value: '7 版', label: '主城设计迭代' },
-    { value: '100%', label: '完全原创' },
-    { value: '国风 × 赛博', label: '城市风格' }
+    { value: '2453', label: '灾变之年' },
+    { value: '2504', label: '小蕉接管龙渊' },
+    { value: '100 格', label: '龙渊塔之巅' },
+    { value: '5 台 8 线', label: '龙渊高铁站' }
 ]
 </script>
 

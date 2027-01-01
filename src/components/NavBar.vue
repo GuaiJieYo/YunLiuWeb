@@ -184,27 +184,29 @@ header {
     }
 
     .logo {
-        display: flex;
-        align-items: center;
+        display: grid;
+        place-items: center;
 
         img {
+            grid-area: 1 / 1;
             height: 38px;
             width: auto;
             object-fit: contain;
             user-select: none;
-            transition: transform .35s var(--ease);
+            transition: transform .35s var(--ease), opacity .45s var(--ease);
 
-            &.on-light { display: none; }
+            &.on-dark { opacity: 1; }
+            &.on-light { opacity: 0; pointer-events: none; }
         }
 
         &:hover img { transform: rotate(-3deg) scale(1.05); }
     }
 
-    // 亮色主题切换为黑字版
+    // 亮色主题: 双图交叉溶解过渡(而非硬切)
     html.light & {
         .logo img {
-            &.on-dark { display: none; }
-            &.on-light { display: block; }
+            &.on-dark { opacity: 0; }
+            &.on-light { opacity: 1; }
         }
     }
 

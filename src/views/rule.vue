@@ -6,7 +6,7 @@
             </div>
             <div class="inner">
                 <span class="eyebrow">Documents</span>
-                <h1>群聊规则 | 玩家条约</h1>
+                <h1>玩家条约 | 群聊守则</h1>
                 <p class="meta">
                     <span>{{ Txtlength }}</span>
                     <span class="dot"></span>
@@ -19,8 +19,8 @@
             <div class="toc glass" v-reveal>
                 <p class="toc-title"><i class="iconfont icon-folder"></i>文档目录</p>
                 <ul ref="Folderel">
-                    <li @click="toggleDoc" class="active">1. 群聊规则</li>
-                    <li @click="toggleDoc">2. 玩家条约</li>
+                    <li @click="toggleDoc" class="active">1. 玩家条约</li>
+                    <li @click="toggleDoc">2. 群聊守则</li>
                 </ul>
                 <div class="toc-divider"></div>
                 <p class="toc-title"><i class="iconfont icon-list"></i>章节</p>
@@ -46,7 +46,7 @@ let Mdcontent = ref(`<h1>文档读取中...</h1><div class="iconfont icon-loader
 let toclist = ref([])
 let Folderel = ref(null)
 let IsLoaded = ref(true)
-let Docname = 'Group'
+let Docname = 'Game' // 默认展示玩家条约(Game); 群聊守则为(Group)
 let Txtlength = ref('')
 
 // 默认使Toast位于右上角
@@ -82,19 +82,19 @@ function tocScrollTo(id) {
     document.querySelectorAll('.mdcontent > h2')[id].scrollIntoView({ behavior: 'smooth', block: "center" })
 }
 
-// 切换doc
+// 切换doc(默认玩家条约/Game, 与初始 active 项对应)
 function toggleDoc(e) {
     if (e.target.classList == 'active') {
         return
     }
     document.querySelector('.mdcontent').scrollIntoView(true, { behavior: 'smooth' })
     Folderel.value.querySelector('.active').classList = ''
-    if (Docname == 'Group') {
+    if (Docname == 'Game') {
         Folderel.value.querySelectorAll('li')[1].classList = 'active'
-        Docname = 'Game'
+        Docname = 'Group'
     } else {
         Folderel.value.querySelectorAll('li')[0].classList = 'active'
-        Docname = 'Group'
+        Docname = 'Game'
     }
     renderMarkdown()
 }

@@ -158,6 +158,8 @@ html.theme-fade {
 
 // ---------- 通用按钮 ----------
 .btn-primary {
+    position: relative;
+    overflow: hidden;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -169,15 +171,32 @@ html.theme-fade {
     font-weight: 700;
     padding: 12px 26px;
     border-radius: var(--r-sm);
-    transition: transform .2s var(--ease), box-shadow .2s, background .2s;
+    transition: transform .3s var(--ease-island), box-shadow .3s, background .2s;
 
-    i { font-size: 1.05em; }
+    i { font-size: 1.05em; transition: transform .3s var(--ease-island); }
+
+    // hover 扫光: 一道斜白光掠过按钮
+    &::after {
+        content: '';
+        position: absolute;
+        top: -20%;
+        left: -85%;
+        width: 45%;
+        height: 140%;
+        background: linear-gradient(105deg, transparent, rgba(255, 255, 255, .4), transparent);
+        transform: skewX(-20deg);
+        transition: left .55s var(--ease);
+        pointer-events: none;
+    }
 
     &:hover {
         transform: translateY(-2px);
         background: var(--c-accent-strong);
         border-color: var(--c-accent-strong);
         box-shadow: var(--btn-shadow);
+
+        &::after { left: 135%; }
+        i { transform: scale(1.15) rotate(-6deg); }
     }
 
     &:active {
@@ -187,6 +206,8 @@ html.theme-fade {
 }
 
 .btn-secondary {
+    position: relative;
+    overflow: hidden;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -201,14 +222,31 @@ html.theme-fade {
     border-radius: var(--r-sm);
     backdrop-filter: var(--blur);
     -webkit-backdrop-filter: var(--blur);
-    transition: border-color .2s, background .2s, transform .2s var(--ease);
+    transition: border-color .2s, background .2s, transform .3s var(--ease-island);
 
-    i { font-size: 1.05em; }
+    i { font-size: 1.05em; transition: transform .3s var(--ease-island); }
+
+    // 次级按钮: 更含蓄的扫光
+    &::after {
+        content: '';
+        position: absolute;
+        top: -20%;
+        left: -85%;
+        width: 40%;
+        height: 140%;
+        background: linear-gradient(105deg, transparent, rgba(255, 255, 255, .22), transparent);
+        transform: skewX(-20deg);
+        transition: left .55s var(--ease);
+        pointer-events: none;
+    }
 
     &:hover {
         border-color: var(--c-accent);
         background: var(--hover-tint);
         transform: translateY(-2px);
+
+        &::after { left: 135%; }
+        i { transform: scale(1.12); }
     }
 
     &:active { transform: scale(.98); }

@@ -9,7 +9,7 @@
             <PixelCloud class="d1" :pattern="cloudA" :size="12" :opacity=".14" />
             <PixelCloud class="d2" :pattern="cloudB" :size="10" :opacity=".09" />
             <h2>准备好启程了吗?</h2>
-            <p>无需正版 · 无年龄限制 · 注册即玩。以休闲、养老、交友为核心的粘液科技公益生存服, 马上开始你的龙渊之旅吧!</p>
+            <p>无需正版 · 无年龄限制 · 注册即玩。跃迁门已经打开 —— 选好你的落点, 龙渊的故事正等你落笔!</p>
             <small>
                 在游玩之前, 您需要先阅读我们的
                 <router-link to="/rule">群聊规则</router-link> 与

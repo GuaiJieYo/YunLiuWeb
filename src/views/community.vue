@@ -69,11 +69,12 @@ import { SERVER } from '../config'
     border-radius: var(--r-lg);
     background: var(--c-surface);
     padding: 30px;
-    transition: border-color .25s, transform .25s var(--ease);
+    transition: border-color .25s, transform .35s var(--ease-island), box-shadow .3s;
 
     &:hover {
         border-color: var(--c-line-strong);
-        transform: translateY(-4px);
+        transform: translateY(-5px) scale(1.012);
+        box-shadow: var(--shadow-sm);
     }
 
     .big {

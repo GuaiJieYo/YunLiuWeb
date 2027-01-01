@@ -6,7 +6,7 @@
                     <img src="/imgs/logo.png" alt="YunLiuCraft LOGO" draggable="false">
                     <p>YunLiuCraft</p>
                 </div>
-                <p class="slogan">享受游戏乐趣, 创造奇迹!<br>愿你的创造力在 YunLiuCraft 中无限闪耀!</p>
+                <p class="slogan">跃迁门已经打开, 云琉一号正在等你。<br>这里的故事, 由你创造。</p>
             </div>
 
             <div class="col">
@@ -94,6 +94,15 @@ const List = [
                 object-fit: contain;
                 margin-right: 10px;
                 user-select: none;
+                // 主题切换时, LOGO 的投影随全局一起平滑过渡
+                transition: filter .45s var(--ease);
+            }
+        }
+
+        // 亮色白底: 给香蕉云一层暖色投影, 让白云描边不与底色融化
+        html.light & {
+            .logo img {
+                filter: drop-shadow(0 2px 8px rgba(120, 90, 40, .22));
             }
         }
 

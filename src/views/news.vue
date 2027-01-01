@@ -186,11 +186,11 @@ function goCh(id) {
     border: 1px solid var(--c-line);
     border-radius: var(--r-md);
     background: var(--c-surface);
-    transition: border-color .25s, transform .25s var(--ease), box-shadow .25s;
+    transition: border-color .25s, transform .35s var(--ease-island), box-shadow .3s;
 
     &:hover {
         border-color: var(--c-line-strong);
-        transform: translateX(4px);
+        transform: translateX(5px) scale(1.008);
         box-shadow: var(--shadow-sm);
     }
 
