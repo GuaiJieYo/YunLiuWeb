@@ -41,14 +41,14 @@
                 <!-- 展示舞台 -->
                 <div class="stage">
                     <Transition name="Swap" mode="out-in">
-                        <!-- 文明模拟: 星空主打面板 -->
+                        <!-- 主打玩法: 星空面板(标题与文案来自玩法数据, **包裹**的文字会加粗) -->
                         <div v-if="current.soon" key="civ" class="soon-panel">
                             <PixelCloud class="s1" :pattern="cloudA" :size="14" :opacity=".12" />
                             <PixelCloud class="s2" :pattern="cloudB" :size="10" :opacity=".08" />
                             <div class="stars" aria-hidden="true"></div>
                             <span class="chapter">Signature · 主打玩法</span>
-                            <h3>文明模拟</h3>
-                            <p>跃迁门建成的第三年, 云琉一号的第一批城镇已在星光下点灯。建立城镇、发展经济、缔结联盟……<b>每一座城市的历史, 都由它的居民亲手创造</b> —— 而你, 将在哪个坐标落笔?</p>
+                            <h3>{{ current.title }}</h3>
+                            <p><template v-for="(s, si) in civSegs" :key="si"><b v-if="s.bold">{{ s.t }}</b><template v-else>{{ s.t }}</template></template></p>
                         </div>
 
                         <!-- 图文玩法: 大图 + 玻璃说明条 -->
@@ -94,6 +94,9 @@ const FeatureSub = features.sub
 
 const active = ref(0)
 const current = computed(() => games[active.value])
+// 主打玩法文案分段: **包裹**的部分加粗
+const civSegs = computed(() => (current.value.info || '').split('**')
+    .map((t, i) => ({ t, bold: i % 2 === 1 })).filter(s => s.t))
 // 文字舞台上的巨型编号水印
 const idxText = computed(() => String(active.value + 1).padStart(2, '0'))
 
