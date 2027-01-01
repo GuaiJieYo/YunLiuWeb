@@ -16,7 +16,7 @@
 
             <!-- 结语 -->
             <div class="ending" v-reveal>
-                <p>"服务器的历史到此为止, 而文明的历史才刚刚开始 —— 下一章, 由你来写。"</p>
+                <p>"服务器的历史仍在续写, 而玩家创造的文明才刚刚翻开第一页 —— 下一章, 由你来写。"</p>
                 <router-link class="btn-primary" to="/community">
                     <i class="iconfont icon-love"></i> 成为文明的一部分
                 </router-link>

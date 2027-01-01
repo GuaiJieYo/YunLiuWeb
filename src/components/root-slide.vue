@@ -47,6 +47,9 @@
                         stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
             </a>
+
+            <!-- 公告条: 半透明胶囊, 贴在轮播图最底部; 公告与最新资讯谁新显示谁 -->
+            <Announcement />
         </section>
     </div>
 </template>
@@ -54,6 +57,7 @@
 <script setup>
 import PixelCloud from './PixelCloud.vue'
 import ServerStatus from './ServerStatus.vue'
+import Announcement from './Announcement.vue'
 import { SERVER } from '../config'
 // 轮播图清单: 用本地管理工具(npm run admin)的"轮播图"页签维护, 可上传/排序/增删
 import banners from '../data/banners.json'
