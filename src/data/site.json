@@ -1,10 +1,30 @@
 {
     "address": "mc.yunliucraft.cn",
     "version": "1.21.11",
-    "qqGroup": "729570129",
-    "qqGroupLink": "https://dwz.win/a5me",
     "recruitQQ": "2982909597",
     "wikiUrl": "https://wiki.yunliucraft.cn",
     "mapUrl": "https://wiki.yunliucraft.cn",
-    "bilibili": "https://space.bilibili.com/436928745"
+    "communities": [
+        {
+            "id": "qq-1",
+            "type": "qq",
+            "name": "官方 QQ ①群",
+            "num": "729570129",
+            "link": "https://dwz.win/a5me",
+            "desc": "申请白名单、反映问题、日常唠嗑 —— 一切从这里开始。群公告有最新服务器地址。",
+            "qr": "/imgs/qrcode/QQGroup.png"
+        },
+        {
+            "id": "bilibili",
+            "type": "bilibili",
+            "name": "哔哩哔哩",
+            "link": "https://space.bilibili.com/436928745",
+            "desc": "宣传片、服务器实录与更新视频, 关注不错过每一次开播。"
+        }
+    ],
+    "notFound": [
+        "你要找的页面不存在, 也许被苦力怕炸掉了",
+        "这一页似乎掉进虚空里了…… 不过别担心, 主城还在",
+        "苦力怕在龙渊城迷了路, 顺便把这一页也带丢了"
+    ]
 }

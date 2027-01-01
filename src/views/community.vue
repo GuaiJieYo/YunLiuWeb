@@ -1,33 +1,39 @@
 <template>
     <div class="page-community">
-        <PageHead eyebrow="Community" title="加入社区" sub="QQ 群、B 站、资讯投稿 —— 云琉玩家的每一个聚集地"
+        <PageHead eyebrow="Community" title="加入社区" sub="QQ 群、KOOK、B 站、资讯投稿 —— 云琉玩家的每一个聚集地"
             img="/imgs/banner/banner4.jpg" />
 
         <div class="body">
             <div class="grid">
-                <!-- QQ 群 · 主推 -->
+                <!-- 主卡: 第一个 QQ 群(带二维码) -->
                 <div class="card primary glass" v-reveal>
-                    <i class="iconfont icon-qq big"></i>
-                    <h2>官方 QQ ①群</h2>
-                    <p class="num">{{ SERVER.qqGroup }}</p>
-                    <p class="desc">申请白名单、反映问题、日常唠嗑 —— 一切从这里开始。群公告有最新服务器地址。</p>
-                    <a class="btn-primary" :href="SERVER.qqGroupLink" target="_blank">一键加群</a>
-                    <img class="qr" v-lazy="'/imgs/qrcode/QQGroup.png'" alt="QQ 群二维码">
+                    <template v-if="main">
+                        <i v-if="!main.icon" class="iconfont icon-qq big"></i>
+                        <img v-else class="big img-icon" :src="main.icon" alt="">
+                        <h2>{{ main.name }}</h2>
+                        <p class="num">{{ main.num }}</p>
+                        <p class="desc">{{ main.desc }}</p>
+                        <a class="btn-primary" :href="main.link" target="_blank">一键加群</a>
+                        <img v-if="main.qr" class="qr" v-lazy="main.qr" alt="QQ 群二维码">
+                    </template>
                 </div>
 
                 <div class="stack">
-                    <!-- B 站 -->
-                    <div class="card" v-reveal="{ delay: 60 }">
-                        <i class="iconfont icon-bilibili big"></i>
+                    <!-- 其余社区入口: 其他 QQ 群 / KOOK / B 站等, 管理台可自由添加 -->
+                    <div class="card" v-for="(c, i) in rest" :key="c.id || i" v-reveal="{ delay: 60 + i * 60 }">
+                        <i v-if="!c.icon" class="iconfont big" :class="iconOf(c)"></i>
+                        <img v-else class="big img-icon" :src="c.icon" alt="">
                         <div class="txt">
-                            <h3>哔哩哔哩</h3>
-                            <p>宣传片、服务器实录与更新视频, 关注不错过每一次开播。</p>
+                            <h3>{{ c.name }}</h3>
+                            <p>{{ c.desc }}</p>
+                            <p v-if="c.type === 'qq' && c.num" class="sub-num">群号 {{ c.num }}</p>
                         </div>
-                        <a class="btn-secondary" :href="SERVER.bilibili" target="_blank">去关注</a>
+                        <a v-if="c.link" class="btn-secondary" :href="c.link" target="_blank">{{ c.type === 'qq' ? '一键加群' : '前往' }}</a>
+                        <span v-else-if="c.type === 'qq' && c.num" class="qq-chip">QQ {{ c.num }}</span>
                     </div>
 
                     <!-- 投稿 -->
-                    <div class="card" v-reveal="{ delay: 120 }">
+                    <div class="card" v-reveal="{ delay: 60 + rest.length * 60 }">
                         <i class="iconfont icon-feedback big"></i>
                         <div class="txt">
                             <h3>资讯投稿</h3>
@@ -42,8 +48,19 @@
 </template>
 
 <script setup>
+import { computed } from 'vue'
 import PageHead from '../components/PageHead.vue'
+// 社区入口: 用本地管理工具(npm run admin)"设置"页签维护 —— QQ 群可加多个, KOOK 等平台随意扩充
+// 图标: 未上传图标时按类型自动匹配内置图标; 上传的图片图标自适应显示
 import { SERVER } from '../config'
+
+const list = computed(() => SERVER.communities || [])
+const main = computed(() => list.value.find(c => c.type === 'qq') || list.value[0])
+const rest = computed(() => list.value.filter(c => c !== main.value))
+
+// 内置图标映射(未上传自定义图标时使用)
+const ICONS = { qq: 'icon-qq', bilibili: 'icon-bilibili', kook: 'icon-world', github: 'icon-github' }
+const iconOf = c => ICONS[c.type] || 'icon-world'
 </script>
 
 <style lang="less" scoped>
@@ -81,6 +98,14 @@ import { SERVER } from '../config'
         font-size: 2.2rem;
         color: var(--c-accent);
         transition: transform .35s var(--ease-island);
+    }
+
+    // 自定义上传的图标: 自适应尺寸, 与内置图标视觉对齐
+    .big.img-icon {
+        width: auto;
+        height: 2.6rem;
+        max-width: 5.2rem;
+        object-fit: contain;
     }
 
     &:hover .big { transform: scale(1.16) rotate(-6deg); }
@@ -139,7 +164,7 @@ import { SERVER } from '../config'
     }
 }
 
-// 右列两卡
+// 右列卡片
 .stack {
     display: flex;
     flex-direction: column;
@@ -160,6 +185,12 @@ import { SERVER } from '../config'
             font-size: .88rem;
             line-height: 1.7;
             color: var(--c-text-2);
+        }
+
+        .sub-num {
+            color: var(--c-accent);
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
         }
 
         .btn-secondary {

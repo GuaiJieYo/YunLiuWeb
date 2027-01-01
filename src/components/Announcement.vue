@@ -158,12 +158,13 @@ onBeforeUnmount(() => window.removeEventListener('resize', measure))
             font-variant-numeric: tabular-nums;
         }
 
-        // 跑马灯区域: 两端渐隐, 溢出时文字匀速滚动
+        // 跑马灯区域: 两端渐隐, 溢出时文字匀速滚动; 文字放得下时居中展示
         .txt {
             flex: 1;
             min-width: 0;
             overflow: hidden;
             white-space: nowrap;
+            text-align: center;
             font-size: .84rem;
             color: var(--c-text-2);
             -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
