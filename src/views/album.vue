@@ -57,6 +57,12 @@
         <transition name="Lb">
             <div v-if="viewer !== null" class="lightbox" @click.self="viewer = null">
                 <button class="lb-close" @click="viewer = null" aria-label="关闭">✕</button>
+                <!-- 缩放操作按钮: 不依赖滚轮/双击手势也能缩放 -->
+                <div class="lb-tools">
+                    <button class="lb-tool" @click="zoomStep(1)" title="放大" aria-label="放大">＋</button>
+                    <button class="lb-tool" @click="zoomStep(-1)" title="缩小" aria-label="缩小">－</button>
+                    <button class="lb-tool" @click="resetZoom" title="还原 1:1" aria-label="还原">1:1</button>
+                </div>
                 <button v-if="cur.photos.length > 1" class="lb-nav prev" @click="step(-1)"
                     aria-label="上一张">‹</button>
                 <figure class="lb-stage">
@@ -71,7 +77,7 @@
                         <b>{{ cur.photos[viewer].title }}</b>
                         <span>{{ cur.photos[viewer].text }}</span>
                     </figcaption>
-                    <span class="lb-num">{{ viewer + 1 }} / {{ cur.photos.length }} · 滚轮缩放 · 拖动平移 ·
+                    <span class="lb-num">{{ viewer + 1 }} / {{ cur.photos.length }} · 按钮或滚轮缩放 · 拖动平移 ·
                         双击放大</span>
                 </figure>
                 <button v-if="cur.photos.length > 1" class="lb-nav next" @click="step(1)"
@@ -120,6 +126,11 @@ const zoomStyle = computed(() => ({
 
 function resetZoom() {
     zoom.value = { s: 1, x: 0, y: 0 }
+}
+
+// 按钮步进缩放: 以图片中心为锚 ±1.3 倍
+function zoomStep(d) {
+    zoom.value = zoomAt(zoom.value.s * (d > 0 ? 1.3 : 1 / 1.3), 0, 0)
 }
 
 // 锚点缩放通用数学: 保持锚点(鼠标/双指中点)在屏幕上不动
@@ -503,6 +514,35 @@ onUnmounted(() => {
     }
 }
 
+/* 缩放操作按钮列(关闭按钮下方) */
+.lb-tools {
+    position: absolute;
+    top: 74px;
+    right: 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.lb-tool {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, .25);
+    background: rgba(255, 255, 255, .08);
+    color: #fff;
+    font-size: .95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s;
+    line-height: 1;
+
+    &:hover {
+        background: rgba(255, 255, 255, .18);
+        border-color: rgba(255, 255, 255, .45);
+    }
+}
+
 .lb-nav {
     width: 46px;
     height: 46px;
@@ -545,6 +585,14 @@ onUnmounted(() => {
 
     .lb-stage {
         max-width: calc(100vw - 104px);
+    }
+
+    .lb-tools {
+        top: auto;
+        bottom: 18px;
+        right: 50%;
+        transform: translateX(50%);
+        flex-direction: row;
     }
 }
 </style>
