@@ -28,7 +28,7 @@ function gitBirth() {
     }
 }
 
-// https://vitejs.dev/config/
+// Vite 配置: 构建时注入版本徽章(__VERSION__)与网站生日(__SITE_BIRTH__)
 export default defineConfig({
     plugins: [vue()],
     define: {
