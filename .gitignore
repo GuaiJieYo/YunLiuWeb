@@ -28,3 +28,4 @@ dist-ssr
 
 # 本地内容管理工具(不上传 GitHub)
 tools/admin.mjs
+管理工具.bat

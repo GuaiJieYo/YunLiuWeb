@@ -102,7 +102,9 @@ function handleScroll() {
     const y = window.pageYOffset || document.body.scrollTop
     headerBg.value = y > 8 ? 'scrolled' : ''
     // 滞回阈值: 44px 才进岛 / 退回 24px 以下才还原, 避免边界来回抖动
-    if (!isIsland.value && y > 44) isIsland.value = true
+    // 移动端(≤860px)不启用灵动岛, 保持普通顶栏
+    const mobile = window.matchMedia('(max-width: 860px)').matches
+    if (!isIsland.value && y > 44 && !mobile) isIsland.value = true
     else if (isIsland.value && y < 24) isIsland.value = false
 }
 
@@ -170,6 +172,23 @@ header {
 
         // 面板紧贴胶囊下沿(相对 header 内部坐标: 岛高 56)
         .panel { top: 56px; }
+    }
+
+    // 移动端: 不启用灵动岛形态, 恒为普通顶栏(面板直接挂在顶栏下)
+    @media (max-width: 860px) {
+        &.island {
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 64px;
+            transform: none;
+            border-radius: 0;
+            border-color: transparent;
+            box-shadow: none;
+            will-change: auto;
+
+            .panel { top: 64px; }
+        }
     }
 
     .bar {
