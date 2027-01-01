@@ -1,33 +1,37 @@
 <template>
-    <div v-if="item" class="announce" v-reveal>
-        <!-- 历史公告 · 向上弹出, 不挤压轮播布局 -->
+    <div v-if="item" class="announce">
+        <!-- 公告详情层: 点击胶囊向上弹出, 全文完整显示 -->
         <transition name="Drop">
-            <ul v-if="mode === 'ann' && expanded && list.length > 1" class="history">
-                <li v-for="(a, i) in list" :key="i" v-show="i > 0">
+            <div v-if="mode === 'ann' && open" class="detail">
+                <div class="d-item" v-for="(a, i) in list" :key="i" :class="{ hot: i === 0 }">
                     <span class="date">{{ a.date }}</span>
                     <p>{{ a.text }}</p>
-                </li>
-            </ul>
+                </div>
+            </div>
         </transition>
 
-        <div class="bar" :class="{ open: expanded }" @click="onClick">
+        <div class="bar" :class="{ open }" @click="onClick">
             <span class="chip">
                 <i class="iconfont" :class="mode === 'ann' ? 'icon-feedback' : 'icon-list'"></i>
                 {{ mode === 'ann' ? '公告' : '资讯' }}
             </span>
             <span class="date">{{ item.date }}</span>
-            <p class="txt">{{ item.text }}</p>
+            <!-- 放不下的文字自动横向滚动(跑马灯), 悬停暂停 -->
+            <div class="txt" ref="txtEl">
+                <span class="scroll" ref="scrollEl" :class="{ run: marquee }"
+                    :style="marquee ? { animationDuration: dur } : null">{{ item.text }}</span>
+            </div>
             <span v-if="mode === 'news'" class="more">查看全部 <i class="arr">→</i></span>
-            <span v-else-if="list.length > 1" class="more">
-                {{ expanded ? '收起' : `共 ${list.length} 条` }}
-                <i class="arr" :class="{ up: expanded }">▾</i>
+            <span v-else class="more">
+                {{ list.length > 1 ? `共 ${list.length} 条` : '详情' }}
+                <i class="arr" :class="{ up: open }">▾</i>
             </span>
         </div>
     </div>
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
 import { useRouter } from 'vue-router'
 // 数据均由本地管理工具(npm run admin)维护:
 //   公告 → "公告"页签 (announcements.json, 首条即最新)
@@ -38,7 +42,7 @@ import newsJson from '../data/news.json'
 
 const router = useRouter()
 const list = listJson
-const expanded = ref(false)
+const open = ref(false)
 
 // "2027.01.01" / "2026 · 08 · 06" → 20270101 / 20260806, 纯数字直接比大小
 const stamp = s => parseInt(String(s ?? '').replace(/\D/g, ''), 10) || 0
@@ -62,20 +66,48 @@ function onClick() {
         router.push('/news')
         return
     }
-    if (list.length > 1) expanded.value = !expanded.value
+    open.value = !open.value
 }
+
+/* ---------- 跑马灯: 文字放不下时自动横向滚动 ---------- */
+const txtEl = ref(null)
+const scrollEl = ref(null)
+const marquee = ref(false)
+const dur = ref('14s')
+
+function measure() {
+    nextTick(() => {
+        if (!txtEl.value || !scrollEl.value) return
+        const over = scrollEl.value.scrollWidth > txtEl.value.clientWidth + 4
+        marquee.value = over
+        if (over) {
+            // 越长的文本滚得越慢, 保证可读性
+            const len = String(item.value?.text || '').length
+            dur.value = Math.round(Math.max(8, Math.min(32, len * 0.22))) + 's'
+        }
+    })
+}
+
+watch(() => item.value?.text, () => { open.value = false; measure() })
+onMounted(() => { measure(); window.addEventListener('resize', measure) })
+onBeforeUnmount(() => window.removeEventListener('resize', measure))
 </script>
 
 <style lang="less" scoped>
-// 位于首页轮播(root-slide)的 flex column 中:
-// margin-top: auto 把自己推到轮播图最底部, 内容溢出时也不会遮挡其他元素
+// 绝对定位贴在轮播图最底部居中: 不占文档流, 不会顶走轮播中间的元素
+// 注: 不用 v-reveal —— 它要求元素 12% 面积进入"视口-40px"区域, 贴底的公告永远够不着, 会永久隐身;
+//     这里用自带入场动画替代(加载后延迟播放, 无需滚动监听)
 .announce {
-    position: relative;
-    width: min(620px, 100%);
-    margin: 24px auto 0;
-    margin-top: auto;
-    padding: 0 0 18px;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 16px;
+    // width+max-width 拆写: Less 会把 min() 当编译期函数固化, calc 兜底会失效
+    width: 620px;
+    max-width: calc(100% - 32px);
+    margin: 0 auto;
     z-index: 4;
+    animation: annIn .7s var(--ease) .4s backwards;
 
     // 半透明毛玻璃胶囊
     .bar {
@@ -97,6 +129,9 @@ function onClick() {
             transform: translateY(-2px);
 
             .chip { transform: scale(1.05) rotate(-2deg); }
+
+            // 悬停时暂停滚动, 方便阅读
+            .scroll.run { animation-play-state: paused; }
         }
 
         .chip {
@@ -123,14 +158,25 @@ function onClick() {
             font-variant-numeric: tabular-nums;
         }
 
+        // 跑马灯区域: 两端渐隐, 溢出时文字匀速滚动
         .txt {
             flex: 1;
             min-width: 0;
+            overflow: hidden;
+            white-space: nowrap;
             font-size: .84rem;
             color: var(--c-text-2);
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
+            -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+
+            .scroll {
+                display: inline-block;
+
+                &.run {
+                    padding-right: 56px;
+                    animation: marquee linear infinite;
+                }
+            }
         }
 
         .more {
@@ -160,42 +206,65 @@ function onClick() {
         }
     }
 
-    // 历史公告: 从胶囊上方向下弹出
-    .history {
+    // 公告详情层: 从胶囊上方向下弹出, 全文完整 + 历史列表
+    .detail {
         position: absolute;
-        bottom: calc(100% + 8px);
+        bottom: calc(100% + 10px);
         left: 0;
-        width: 100%;
-        margin: 0;
-        padding: 0;
-        list-style: none;
+        right: 0;
+        max-height: 46vh;
+        overflow-y: auto;
         border: 1px solid var(--c-line);
         border-radius: var(--r-md);
         background: var(--glass-card);
         backdrop-filter: var(--blur);
         -webkit-backdrop-filter: var(--blur);
-        box-shadow: var(--shadow-md, 0 12px 32px rgba(0, 0, 0, .12));
-        overflow: hidden;
+        box-shadow: var(--shadow-md, 0 12px 32px rgba(0, 0, 0, .14));
         z-index: 5;
 
-        li {
-            display: flex;
-            align-items: baseline;
-            gap: 12px;
-            padding: 10px 16px;
+        .d-item {
+            padding: 12px 18px;
 
-            &+li { border-top: 1px solid var(--c-line); }
+            &+.d-item { border-top: 1px solid var(--c-line); }
+
+            &.hot { background: var(--hover-tint); }
 
             .date {
-                flex-shrink: 0;
+                display: block;
                 font-size: .74rem;
                 font-weight: 700;
-                color: var(--c-text-3);
+                color: var(--c-accent);
                 font-variant-numeric: tabular-nums;
             }
 
-            p { font-size: .8rem; color: var(--c-text-2); }
+            p {
+                margin-top: 4px;
+                font-size: .84rem;
+                line-height: 1.7;
+                color: var(--c-text-2);
+                white-space: normal;
+            }
         }
+    }
+}
+
+@keyframes marquee {
+
+    0%, 6% { transform: translateX(0); }
+
+    94%, 100% { transform: translateX(-100%); }
+}
+
+// 公告条入场: 自下而上的轻浮现(不依赖滚动监听)
+@keyframes annIn {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
 }
 </style>
