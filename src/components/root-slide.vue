@@ -16,9 +16,9 @@
             <div class="stars" aria-hidden="true"></div>
 
             <div class="inner">
-                <p class="eyebrow" v-reveal>EST. 2021 · 粘液科技公益生存服</p>
+                <p class="eyebrow" v-reveal>{{ Hero.eyebrow }}</p>
                 <h1 v-reveal="{ delay: 80 }">YunLiuCraft</h1>
-                <p class="tagline" v-reveal="{ delay: 160 }">这里的故事由你创造</p>
+                <p class="tagline" v-reveal="{ delay: 160 }">{{ Hero.tagline }}</p>
                 <div class="actions" v-reveal="{ delay: 240 }">
                     <router-link class="btn-primary" to="/community">
                         <i class="iconfont icon-love"></i> 加入我们
@@ -33,12 +33,11 @@
                 </div>
             </div>
 
-            <!-- 数据条: 突出玩家最关心的信息 -->
+            <!-- 数据条: 突出玩家最关心的信息(管理台"首页"页签维护, {version}/{games} 为动态占位符) -->
             <div class="stats glass" v-reveal="{ delay: 320 }">
-                <div class="stat"><b>无需正版</b><span>0 门槛注册</span></div>
-                <div class="stat"><b>{{ SERVER.version }}</b><span>Java 版</span></div>
-                <div class="stat"><b>20+</b><span>特色玩法</span></div>
-                <div class="stat"><b>文明模拟</b><span>主打玩法</span></div>
+                <div class="stat" v-for="(s, i) in Hero.stats" :key="i">
+                    <b>{{ fill(s.value) }}</b><span>{{ s.label }}</span>
+                </div>
             </div>
 
             <a class="cue" href="#features" aria-label="向下滚动">
@@ -61,9 +60,17 @@ import Announcement from './Announcement.vue'
 import { SERVER } from '../config'
 // 轮播图清单: 用本地管理工具(npm run admin)的"轮播图"页签维护, 可上传/排序/增删
 import banners from '../data/banners.json'
+// 顶部文案与数据条: 用管理台"首页"页签维护; value 支持 {version}/{games} 动态占位符
+import { hero as Hero } from '../data/home.json'
+import games from '../data/games.json'
 
 // 背景实景: 顺序即轮播顺序, 每 8 秒切换一张
 const bgImages = banners
+
+// 占位符解析: {version} → 站点版本, {games} → 玩法总数
+const fill = s => String(s || '')
+    .replace('{version}', SERVER.version || '')
+    .replace('{games}', games.length)
 
 // 三朵云的像素矩阵
 const cloudA = [
@@ -237,8 +244,19 @@ const cloudC = [
             flex: 1;
             padding: 22px 12px;
             text-align: center;
+            position: relative;
 
-            &+.stat { border-left: 1px solid var(--c-line); }
+            // 分隔线: 渐变细线, 中间可见两端渐隐, 比硬边框柔和
+            &+.stat::before {
+                content: '';
+                position: absolute;
+                left: 0;
+                top: 50%;
+                transform: translateY(-50%);
+                width: 1px;
+                height: 44%;
+                background: linear-gradient(to bottom, transparent, var(--c-line) 30% 70%, transparent);
+            }
 
             b {
                 font-size: 1.7rem;
@@ -324,8 +342,19 @@ const cloudC = [
         .stat {
             flex: 1 1 50%;
 
-            &:nth-child(3) { border-left: none; }
-            &:nth-child(n+3) { border-top: 1px solid var(--c-line); }
+            // 两列布局: 行首(奇数项)不显示竖分隔线
+            &:nth-child(odd)::before { display: none; }
+
+            // 从第三项起: 顶部横向渐变分隔线
+            &:nth-child(n+3)::after {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 12%;
+                right: 12%;
+                height: 1px;
+                background: linear-gradient(to right, transparent, var(--c-line) 25% 75%, transparent);
+            }
         }
     }
 }

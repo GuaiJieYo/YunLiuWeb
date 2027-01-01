@@ -26,5 +26,14 @@
         "你要找的页面不存在, 也许被苦力怕炸掉了",
         "这一页似乎掉进虚空里了…… 不过别担心, 主城还在",
         "苦力怕在龙渊城迷了路, 顺便把这一页也带丢了"
-    ]
+    ],
+    "backgrounds": {
+        "join": "/imgs/banner/banner5.jpg",
+        "longyuan": "/imgs/longyuan.jpg",
+        "news": "/imgs/banner/banner2.jpg",
+        "history": "/imgs/banner/banner1.jpg",
+        "community": "/imgs/banner/banner4.jpg",
+        "rule": "/imgs/banner/banner3.jpg",
+        "feedback": "/imgs/banner/banner3.jpg"
+    }
 }

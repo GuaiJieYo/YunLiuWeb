@@ -1,9 +1,9 @@
 <template>
     <section id="join" class="join">
         <div class="box glass" v-reveal>
-            <!-- 实景背景 -->
+            <!-- 实景背景(管理台"设置"页签可替换) -->
             <div class="bg" aria-hidden="true">
-                <img src="/imgs/banner/banner5.jpg" alt="">
+                <img :src="JoinBg" alt="">
                 <div class="shade"></div>
             </div>
             <PixelCloud class="d1" :pattern="cloudA" :size="12" :opacity=".14" />
@@ -29,11 +29,12 @@
 
 <script setup>
 import PixelCloud from './PixelCloud.vue'
-import { SERVER } from '../config'
+import { SERVER, BACKGROUNDS } from '../config'
 // 文案数据: 用本地管理工具(npm run admin)"首页"页签维护
 import { join } from '../data/home.json'
 
 const Join = join
+const JoinBg = BACKGROUNDS.join || '/imgs/banner/banner5.jpg'
 const QQ = { num: SERVER.qqGroup, link: SERVER.qqGroupLink }
 
 const cloudA = [

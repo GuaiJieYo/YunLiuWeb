@@ -1,7 +1,7 @@
 <template>
     <div class="page-community">
         <PageHead eyebrow="Community" title="加入社区" sub="QQ 群、KOOK、B 站、资讯投稿 —— 云琉玩家的每一个聚集地"
-            img="/imgs/banner/banner4.jpg" />
+            :img="BG.community" />
 
         <div class="body">
             <div class="grid">
@@ -52,7 +52,7 @@ import { computed } from 'vue'
 import PageHead from '../components/PageHead.vue'
 // 社区入口: 用本地管理工具(npm run admin)"设置"页签维护 —— QQ 群可加多个, KOOK 等平台随意扩充
 // 图标: 未上传图标时按类型自动匹配内置图标; 上传的图片图标自适应显示
-import { SERVER } from '../config'
+import { SERVER, BACKGROUNDS as BG } from '../config'
 
 const list = computed(() => SERVER.communities || [])
 const main = computed(() => list.value.find(c => c.type === 'qq') || list.value[0])

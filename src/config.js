@@ -15,3 +15,6 @@ export const SERVER = {
     qqGroupLink: first('qq').link || '',
     bilibili: first('bilibili').link || ''
 }
+
+// 页面背景图映射: 首页各区块与各内容页的页头实景, 在管理台"⚙ 设置"页签上传替换
+export const BACKGROUNDS = site.backgrounds || {}

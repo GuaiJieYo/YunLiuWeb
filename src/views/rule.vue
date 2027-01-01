@@ -2,7 +2,7 @@
     <div class="page-rule">
         <div class="page-head">
             <div class="bg" aria-hidden="true">
-                <img src="/imgs/banner/banner3.jpg" alt="">
+                <img :src="BG.rule" alt="">
             </div>
             <div class="inner">
                 <span class="eyebrow">Documents</span>
@@ -42,6 +42,7 @@ import { useRoute } from "vue-router"
 import markdownIt from "markdown-it"
 import { useToast } from 'vue-toast-notification'
 import '../styles/markdown.less'
+import { BACKGROUNDS as BG } from '../config'
 // 文档目录数据: 用本地管理工具(npm run admin)"条约"页签维护(可新增文档)
 import rulesData from '../data/rules.json'
 

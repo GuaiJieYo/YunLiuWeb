@@ -1,7 +1,7 @@
 <template>
     <div class="page-feedback">
         <PageHead eyebrow="Feedback" title="意见反馈" sub="遇到 Bug、有好点子、或想举报违规行为 —— 都欢迎告诉我们"
-            img="/imgs/banner/banner3.jpg" />
+            :img="BG.feedback" />
 
         <div class="body">
             <!-- 成功态 -->
@@ -71,7 +71,7 @@
 <script setup>
 import { reactive, ref } from 'vue'
 import PageHead from '../components/PageHead.vue'
-import { SERVER } from '../config'
+import { SERVER, BACKGROUNDS as BG } from '../config'
 
 // ============================================
 // 后端接口预留

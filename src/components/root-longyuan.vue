@@ -1,7 +1,7 @@
 <template>
     <section id="longyuan" class="longyuan" v-reveal>
-        <!-- 全屏通铺背景 · 桌面视差固定 -->
-        <div class="bg" aria-hidden="true"></div>
+        <!-- 全屏通铺背景 · 桌面视差固定(管理台"设置"页签可替换) -->
+        <div class="bg" :style="bgStyle" aria-hidden="true"></div>
         <div class="veil" aria-hidden="true"></div>
 
         <div class="inner">
@@ -26,11 +26,13 @@
 </template>
 
 <script setup>
-import { SERVER } from '../config'
+import { SERVER, BACKGROUNDS } from '../config'
 // 龙渊城数据: 用本地管理工具(npm run admin)"首页"页签维护, lead 支持 <b> 标签, 换行自动转 <br>
 import { longyuan } from '../data/home.json'
 
 const Longyuan = longyuan
+// 背景图: 管理台"设置"页签的 backgrounds.longyuan, 动态绑定(默认保持原 CSS 兜底)
+const bgStyle = { background: `url('${BACKGROUNDS.longyuan || '/imgs/longyuan.jpg'}') center 38% / cover no-repeat` }
 // lead 多行文本: \n 转 <br>(编辑时直接回车即可换行)
 const leadHtml = longyuan.lead.replace(/\n/g, '<br>')
 // 数据化(原取自世界观与《龙渊城史》): 灾变年份 / 小蕉接管 / 地标之最
@@ -48,11 +50,10 @@ const Facts = longyuan.facts
     overflow: hidden;
     border-bottom: 1px solid var(--c-line);
 
-    // 背景图 · 桌面固定视差
+    // 背景图 · 桌面固定视差(背景图本体由 :style 注入, 管理台可替换)
     .bg {
         position: absolute;
         inset: 0;
-        background: url('/imgs/longyuan.jpg') center 38% / cover no-repeat;
         background-attachment: fixed;
 
         @media (max-width: 960px) {

@@ -1,7 +1,7 @@
 <template>
     <div class="page-history">
         <PageHead eyebrow="Civilization" title="文明史" sub="服务器的历史由服主书写, 而这一页 —— 只记录玩家亲手创造的一切"
-            img="/imgs/banner/banner1.jpg" />
+            :img="BG.history" />
 
         <div class="body">
             <!-- 章节锚点 -->
@@ -28,6 +28,7 @@
 <script setup>
 import PageHead from '../components/PageHead.vue'
 import Timeline from '../components/Timeline.vue'
+import { BACKGROUNDS as BG } from '../config'
 // 内容数据: 用本地管理工具(npm run admin)维护, 保存后 Vite 会自动热更新
 import Chapters from '../data/civilization.json'
 

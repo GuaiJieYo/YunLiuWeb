@@ -1,7 +1,7 @@
 <template>
     <div class="page-news">
         <PageHead eyebrow="News & Chronicle" title="资讯与编年史" sub="服务器的大事小情, 以及它一路走来的全部历史"
-            img="/imgs/banner/banner2.jpg" />
+            :img="BG.news" />
 
         <div class="body">
             <!-- 资讯动态 -->
@@ -53,7 +53,7 @@
 <script setup>
 import PageHead from '../components/PageHead.vue'
 import Timeline from '../components/Timeline.vue'
-import { SERVER } from '../config'
+import { SERVER, BACKGROUNDS as BG } from '../config'
 // 内容数据: 用本地管理工具(npm run admin)维护, 保存后 Vite 会自动热更新
 import News from '../data/news.json'
 import Chapters from '../data/chapters.json'
