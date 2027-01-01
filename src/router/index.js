@@ -2,11 +2,11 @@ import { createRouter, createWebHistory } from 'vue-router'
 import Progress from '../plugins/progress'
 // 导入组件(动态导入)
 const Home = () => import('../views/root.vue')
-const Ban = () => import('../views/ban.vue')
 const Rule = () => import('../views/rule.vue')
 const FeedBack = () => import('../views/feedback.vue')
 const Surprise = () => import('../views/surprise.vue')
 const News = () => import('../views/news.vue')
+const History = () => import('../views/history.vue')
 const Community = () => import('../views/community.vue')
 const NotFound = () => import('../views/notfound.vue')
 
@@ -25,7 +25,15 @@ const routes = [
     name: 'news',
     component: News,
     meta: {
-      title: '资讯与编年史'
+      title: '资讯动态'
+    }
+  },
+  {
+    path: '/history',
+    name: 'history',
+    component: History,
+    meta: {
+      title: '云琉编年史'
     }
   },
   {
@@ -34,14 +42,6 @@ const routes = [
     component: Community,
     meta: {
       title: '社区'
-    }
-  },
-  {
-    path: '/ban',
-    name: 'banlist',
-    component: Ban,
-    meta: {
-      title: '封禁列表'
     }
   },
   {

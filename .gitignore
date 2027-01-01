@@ -25,3 +25,6 @@ dist-ssr
 
 # WorkBuddy 项目数据(助手工作日志, 非网站代码)
 .workbuddy/
+
+# 本地内容管理工具(不上传 GitHub)
+tools/admin.mjs

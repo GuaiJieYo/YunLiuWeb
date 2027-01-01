@@ -27,7 +27,7 @@
             <!-- 尾声 -->
             <div class="ending" v-reveal>
                 <p class="quote">"开拓时代的大幕已经拉开, <b>这片星系的故事, 由你来续写。</b>"</p>
-                <router-link class="btn-secondary" to="/news#history">
+                <router-link class="btn-secondary" to="/history">
                     <i class="iconfont icon-folder"></i> 查看云琉编年史
                 </router-link>
             </div>

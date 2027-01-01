@@ -78,13 +78,12 @@ const isIsland = ref(false)
 const menuOpen = ref(false)
 let btn = ref()
 
-// 导航页面: 主页单按钮, 探索区平铺短词; "历史"指向资讯页内的编年史锚点
+// 导航页面: 主页单按钮, 探索区平铺短词; 资讯与编年史(历史)是两个独立页面
 // 排序: 站内信息页在前, 规则服务居中, 外部工具(带↗)殿后; "社区"由 CTA"加入我们"直达, 不重复占位
 const pages = [
     { label: '资讯', path: '/news' },
-    { label: '历史', path: '/news#history' },
+    { label: '历史', path: '/history' },
     { label: '条约', path: '/rule' },
-    { label: '封禁', path: '/ban' },
     { label: '反馈', path: '/feedback' },
     { label: '地图', ext: true, url: SERVER.mapUrl, path: 'ext-map' },
     { label: 'WIKI', ext: true, url: SERVER.wikiUrl, path: 'ext-wiki' }

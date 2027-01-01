@@ -245,14 +245,15 @@ const cloudB = [
         flex-direction: column;
         gap: 10px;
         // 玩法众多: 限高与舞台齐平, 内部滚动
-        // 滚动条隐藏, 用上下渐隐遮罩暗示"还能继续滚"
         max-height: 460px;
         overflow-y: auto;
-        padding: 2px 2px 2px 0;
+        // 关键修复: 上下 padding 给渐隐带留缓冲, 右侧 padding 给 hover/active
+        // 的 translateX 位移留空间 —— 按钮本体永远在裁剪区之外, 不再被挡住一部分
+        padding: 14px 16px 14px 2px;
         scrollbar-width: none;
-        // 上下渐隐: 内容滚出边界时像雾一样散去, 代替滚动条的提示功能
-        -webkit-mask-image: linear-gradient(to bottom, transparent, #000 5%, #000 95%, transparent);
-        mask-image: linear-gradient(to bottom, transparent, #000 5%, #000 95%, transparent);
+        // 上下渐隐: 渐隐带收窄在 padding 缓冲区内, 不会咬到按钮本体
+        -webkit-mask-image: linear-gradient(to bottom, transparent, #000 14px, #000 calc(100% - 14px), transparent);
+        mask-image: linear-gradient(to bottom, transparent, #000 14px, #000 calc(100% - 14px), transparent);
 
         &::-webkit-scrollbar { display: none; }
 
@@ -612,8 +613,11 @@ const cloudB = [
         .tabs {
             flex-direction: row;
             overflow-x: auto;
-            padding-bottom: 6px;
+            padding: 2px 2px 8px;
             scrollbar-width: none;
+            // 横向列表不需要纵向渐隐, 重置掉避免咬到按钮顶底
+            -webkit-mask-image: none;
+            mask-image: none;
 
             &::-webkit-scrollbar { display: none; }
 

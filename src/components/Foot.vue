@@ -3,8 +3,9 @@
         <div class="inner">
             <div class="brand">
                 <div class="logo">
-                    <img src="/imgs/logo.png" alt="YunLiuCraft LOGO" draggable="false">
-                    <p>YunLiuCraft</p>
+                    <!-- 黑字版(亮色主题) / 白字版(暗色主题), 双图叠放交叉溶解 -->
+                    <img class="on-dark" src="/imgs/logo-light.svg" alt="YunLiuCraft LOGO" draggable="false">
+                    <img class="on-light" src="/imgs/logo-dark.svg" alt="YunLiuCraft LOGO" draggable="false">
                 </div>
                 <p class="slogan">跃迁门已经打开, 云琉一号正在等你。<br>这里的故事, 由你创造。</p>
             </div>
@@ -13,14 +14,13 @@
                 <p class="title">页面</p>
                 <router-link to="/">主页</router-link>
                 <router-link to="/news">资讯</router-link>
-                <router-link to="/news#history">编年史</router-link>
+                <router-link to="/history">编年史</router-link>
                 <router-link to="/community">社区</router-link>
             </div>
 
             <div class="col">
                 <p class="title">支持</p>
                 <router-link to="/rule">玩家条约</router-link>
-                <router-link to="/ban">封禁列表</router-link>
                 <router-link to="/feedback">反馈</router-link>
                 <a :href="SERVER.wikiUrl" target="_blank" rel="noopener">WIKI 百科 <i class="ext">↗</i></a>
                 <a :href="SERVER.mapUrl" target="_blank" rel="noopener">服务器地图 <i class="ext">↗</i></a>
@@ -83,26 +83,29 @@ const List = [
 
     .brand {
         .logo {
-            display: flex;
+            // 双图叠放: 黑字版与白字版同位叠放, 主题切换时交叉溶解
+            display: grid;
             align-items: center;
-            font-size: 1.3rem;
-            font-weight: 700;
 
             img {
-                width: 46px;
-                height: 42px;
+                grid-area: 1 / 1;
+                height: 58px;
+                width: auto;
                 object-fit: contain;
-                margin-right: 10px;
                 user-select: none;
-                // 主题切换时, LOGO 的投影随全局一起平滑过渡
-                transition: filter .45s var(--ease);
+                transition: opacity .45s var(--ease), transform .35s var(--ease);
+
+                &.on-light { opacity: 0; }
             }
+
+            &:hover img { transform: rotate(-3deg) scale(1.04); }
         }
 
-        // 亮色白底: 给香蕉云一层暖色投影, 让白云描边不与底色融化
+        // 亮色主题: 切换为黑字版
         html.light & {
             .logo img {
-                filter: drop-shadow(0 2px 8px rgba(120, 90, 40, .22));
+                &.on-dark { opacity: 0; }
+                &.on-light { opacity: 1; }
             }
         }
 
