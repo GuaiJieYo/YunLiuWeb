@@ -1,17 +1,18 @@
-@rainbow-color: linear-gradient(45deg, #f10006, #ef5b00, #e59c01, #19ca05, #00cab5, #0264c8, #c303c3);
+// 顶部加载进度条(琥珀橙)
+@bar-color: #fbbf24;
 
 #nprogress {
     z-index: 99999;
     pointer-events: none;
 
     .bar {
-        background: @rainbow-color;
+        background: @bar-color;
         position: fixed;
         z-index: 1031;
         top: 0;
         left: 0;
         width: 100%;
-        height: 5px;
+        height: 2px;
     }
 
     .peg {
@@ -24,24 +25,7 @@
         transform: rotate(3deg) translate(0px, -4px);
     }
 
-    .spinner {
-        display: block;
-        position: fixed;
-        z-index: 1031;
-        top: 15px;
-        right: 15px;
-
-        .spinner-icon {
-            width: 18px;
-            height: 18px;
-            box-sizing: border-box;
-            border: solid 3px transparent;
-            border-top-color: #29d;
-            border-left-color: #29d;
-            border-radius: 50%;
-            animation: nprogress-spinner .4s linear infinite;
-        }
-    }
+    .spinner { display: none; }
 }
 
 .nprogress-custom-parent {
@@ -49,17 +33,5 @@
     position: relative;
 
     #nprogress .spinner,
-    #nprogress .bar {
-        position: absolute;
-    }
-}
-
-@keyframes nprogress-spinner {
-    0% {
-        transform: rotate(0deg);
-    }
-
-    100% {
-        transform: rotate(360deg);
-    }
+    #nprogress .bar { position: absolute; }
 }

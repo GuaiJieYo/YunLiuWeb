@@ -1,47 +1,140 @@
 <template>
-    <div class="join">
-        <h1>加入我们</h1>
-        <p>我们是一个和谐且自由的公益Minecraft服务器,<br>马上开始在这里的旅程吧!</p>
-        <small>在游玩之前您需要先阅读我们的<router-link to="/rule">群聊规则</router-link>和<router-link to="/rule">玩家条约</router-link></small>
-        <a target="_blank" href="https://dwz.win/a5me" class="join-btn">
-            <i class="iconfont icon-qq"></i>
-            加入群聊
-        </a>
-    </div>
+    <section id="join" class="join">
+        <div class="box glass" v-reveal>
+            <!-- 实景背景 -->
+            <div class="bg" aria-hidden="true">
+                <img src="/imgs/banner/banner5.jpg" alt="">
+                <div class="shade"></div>
+            </div>
+            <PixelCloud class="d1" :pattern="cloudA" :size="12" :opacity=".14" />
+            <PixelCloud class="d2" :pattern="cloudB" :size="10" :opacity=".09" />
+            <h2>准备好启程了吗?</h2>
+            <p>无需正版 · 无年龄限制 · 注册即玩。以休闲、养老、交友为核心的粘液科技公益生存服, 马上开始你的龙渊之旅吧!</p>
+            <small>
+                在游玩之前, 您需要先阅读我们的
+                <router-link to="/rule">群聊规则</router-link> 与
+                <router-link to="/rule">玩家条约</router-link>
+            </small>
+            <div class="actions">
+                <router-link class="btn-primary big" to="/community">
+                    <i class="iconfont icon-love"></i> 加入我们
+                </router-link>
+                <a class="btn-secondary big" :href="QQ.link" target="_blank" rel="noopener">
+                    <i class="iconfont icon-qq"></i> QQ 群 {{ QQ.num }}
+                </a>
+            </div>
+        </div>
+    </section>
 </template>
+
+<script setup>
+import PixelCloud from './PixelCloud.vue'
+import { SERVER } from '../config'
+
+const QQ = { num: SERVER.qqGroup, link: SERVER.qqGroupLink }
+
+const cloudA = [
+    [0, 1, 1, 0],
+    [1, 1, 1, 1]
+]
+const cloudB = [
+    [0, 1, 1, 1, 0],
+    [1, 1, 1, 1, 1]
+]
+</script>
+
 <style lang="less" scoped>
 .join {
-    text-align: center;
-    margin: 60px;
-    display: flex;
-    align-items: center;
-    flex-direction: column;
+    padding: 40px 24px 120px;
 
-    h1 {
-        font-size: 2rem;
-    }
+    .box {
+        position: relative;
+        max-width: 860px;
+        margin: 0 auto;
+        padding: 76px 32px;
+        text-align: center;
+        border: 1px solid var(--c-line);
+        border-radius: var(--r-lg);
+        overflow: hidden;
 
-    p {
-        font-size: 1.5rem;
-    }
+        // 实景背景 · 低调垫底
+        .bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
 
-    a {
-        border-bottom: solid 1px;
-        color: #000;
-    }
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                opacity: .26;
+            }
 
-    .join-btn {
-        margin-top: 10px;
-        padding: 10px;
-        font-size: 3rem;
-        border: solid 1px;
-        border-radius: 20px;
-        transition: all .3s;
-        cursor: pointer;
+            // 底部渐隐, 融入卡片
+            .shade {
+                position: absolute;
+                inset: 0;
+                background: radial-gradient(ellipse at 50% 45%, transparent 30%, rgba(0, 0, 0, .38) 100%);
+            }
+        }
 
-        &:hover {
-            background-color: #000;
-            color: #f9f9f9;
+        .d1 {
+            position: absolute;
+            top: 26px;
+            right: 36px;
+        }
+
+        .d2 {
+            position: absolute;
+            bottom: 30px;
+            left: 32px;
+        }
+
+        h2 {
+            font-size: clamp(1.9rem, 4vw, 2.6rem);
+            font-weight: 700;
+            letter-spacing: -.02em;
+            position: relative;
+        }
+
+        p {
+            margin-top: 14px;
+            font-size: 1.06rem;
+            color: var(--c-text-2);
+            position: relative;
+        }
+
+        small {
+            display: block;
+            margin-top: 10px;
+            font-size: .9rem;
+            color: var(--c-text-3);
+            position: relative;
+
+            a {
+                color: var(--c-accent);
+                transition: color .2s;
+
+                &:hover {
+                    color: var(--c-accent-deep);
+                    text-decoration: underline;
+                }
+            }
+        }
+
+        .actions {
+            margin-top: 30px;
+            position: relative;
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+
+            .big {
+                padding: 14px 36px;
+                font-size: 1.05rem;
+            }
         }
     }
 }

@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# WorkBuddy 项目数据(助手工作日志, 非网站代码)
+.workbuddy/

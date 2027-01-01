@@ -1,30 +1,56 @@
 <template>
-    <div class="Footer">
-        <div class="left">
-            <div class="logo">
-                <i class="iconfont icon-cloud"></i>
-                <p>YunLiuCraft</p>
+    <footer class="Footer">
+        <div class="inner">
+            <div class="brand">
+                <div class="logo">
+                    <img src="/imgs/logo.png" alt="YunLiuCraft LOGO" draggable="false">
+                    <p>YunLiuCraft</p>
+                </div>
+                <p class="slogan">享受游戏乐趣, 创造奇迹!<br>愿你的创造力在 YunLiuCraft 中无限闪耀!</p>
             </div>
-            <div class="small">
-                享受游戏乐趣，创造奇迹！<br>
-                愿你的创造力在 YunLiuCraft 中无限闪耀！
+
+            <div class="col">
+                <p class="title">页面</p>
+                <router-link to="/">主页</router-link>
+                <router-link to="/news">资讯</router-link>
+                <router-link to="/news#history">编年史</router-link>
+                <router-link to="/community">社区</router-link>
             </div>
-            <div class="copy">
-                Copyright &copy; 2022 - {{ new Date().getFullYear() }} YunLiuCraft <br>
-                网页版本 <a :href="$version.url" :title="'更新内容:' + $version.message">{{ $version.sid }}</a> , 已开源至 <a
-                    href="https://github.com/GuaiJieYo/YunLiuWeb"><i class="iconfont icon-github"></i> Github</a>
+
+            <div class="col">
+                <p class="title">支持</p>
+                <router-link to="/rule">玩家条约</router-link>
+                <router-link to="/ban">封禁列表</router-link>
+                <router-link to="/feedback">反馈</router-link>
+                <a :href="SERVER.wikiUrl" target="_blank" rel="noopener">WIKI 百科 <i class="ext">↗</i></a>
+                <a :href="SERVER.mapUrl" target="_blank" rel="noopener">服务器地图 <i class="ext">↗</i></a>
+            </div>
+
+            <div class="col">
+                <p class="title">社区</p>
+                <div class="social">
+                    <a v-for="item in List" :key="item.title" :href="item.link" target="_blank" :title="item.title">
+                        <i class="iconfont" :class="item.icon"></i>
+                        <img v-lazy="`/imgs/qrcode/${item.title}.png`" :alt="item.title">
+                    </a>
+                </div>
             </div>
         </div>
-        <div class="right">
-            <a target="_blank" :title="item.title" v-for="(item, index) in List" :href="item.link" :key="item">
-                <i class="iconfont" :class="item.icon"></i>
-                <img v-lazy="`/imgs/qrcode/${item.title}.png`" :alt="item.title">
-            </a>
+
+        <div class="bottom">
+            <p>Copyright &copy; 2019 - {{ year }} <b>YunLiuStudio</b> · 网页由 <a href="https://github.com/GuaiJieYo/YunLiuWeb"
+                    target="_blank">GuaiJie</a> 编写, 已开源至 <a href="https://github.com/GuaiJieYo/YunLiuWeb"
+                    target="_blank"><i class="iconfont icon-github"></i> GitHub</a></p>
+            <p v-if="$version && $version.sid">版本 <span class="ver">{{ $version.sid }}</span> · 更新于 {{ $version.date }}</p>
         </div>
-    </div>
+    </footer>
 </template>
 
 <script setup>
+import { SERVER } from '../config'
+
+const year = new Date().getFullYear()
+
 const List = [
     { title: 'BiliBili', link: 'https://space.bilibili.com/436928745', icon: 'icon-bilibili' },
     { title: 'Github', link: 'https://github.com/GuaiJieYo/YunLiuWeb', icon: 'icon-github' },
@@ -34,86 +60,142 @@ const List = [
 
 <style lang="less" scoped>
 .Footer {
-    font-size: 2rem;
-    padding: 1.5rem;
-    background: #141313;
-    color: #f9f9f9;
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap-reverse;
+    border-top: 1px solid var(--c-line);
+    background: var(--c-surface);
+    padding: 56px 24px 0;
 
-    .left {
-        @media (max-width: 768px) {
-            width: 100%;
-            margin-top: 20px;
+    .inner {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1.4fr 1fr 1fr 1fr;
+        gap: 48px;
+
+        @media (max-width: 960px) {
+            grid-template-columns: 1fr 1fr;
+            gap: 36px;
         }
 
-        width: 40%;
-        text-align: left;
+        @media (max-width: 560px) {
+            grid-template-columns: 1fr;
+        }
+    }
 
+    .brand {
         .logo {
             display: flex;
-        }
-
-        .icon-cloud {
-            font-size: 3rem;
-            margin-right: 0.5rem;
-        }
-
-        .small {
-            line-height: 1.5;
+            align-items: center;
             font-size: 1.3rem;
-            color: rgba(255, 255, 255, 0.7);
+            font-weight: 700;
+
+            img {
+                width: 46px;
+                height: 42px;
+                object-fit: contain;
+                margin-right: 10px;
+                user-select: none;
+            }
         }
 
-        .copy {
-            font-size: 1.3rem;
+        .slogan {
+            margin-top: 14px;
+            font-size: .95rem;
+            line-height: 1.8;
+            color: var(--c-text-3);
+        }
+    }
+
+    .col {
+        .title {
+            font-size: .85rem;
+            font-weight: 600;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--c-text-3);
+            margin-bottom: 14px;
+        }
+
+        a {
+            display: block;
+            padding: 5px 0;
+            font-size: .95rem;
+            color: var(--c-text-2);
+            transition: color .2s;
+
+            .ext {
+                font-style: normal;
+                font-size: .8em;
+                margin-left: 3px;
+                opacity: .55;
+            }
+
+            &:hover { color: var(--c-accent); }
+        }
+
+        .social {
+            display: flex;
+            gap: 18px;
 
             a {
-                color: #f9f9f9;
-                font-weight: bold;
-                transition: color .3s;
+                display: block;
+                padding: 0;
 
-                &:hover {
-                    color: #30a9de;
+                i {
+                    font-size: 1.6rem;
+                    color: var(--c-text-2);
+                    transition: color .2s, transform .2s var(--ease);
+
+                    &:hover {
+                        color: var(--c-text);
+                        transform: translateY(-2px);
+                    }
+                }
+
+                img {
+                    display: block;
+                    margin-top: 8px;
+                    width: 92px;
+                    border-radius: 8px;
+                    border: 1px solid var(--c-line);
+                    transition: border-color .2s;
+
+                    &:hover { border-color: var(--c-line-strong); }
                 }
             }
         }
     }
 
-    .right {
-        @media (max-width: 768px) {
-            width: 100%;
-            justify-content: center;
-        }
-
-        width: 40%;
+    .bottom {
+        max-width: 1200px;
+        margin: 44px auto 0;
+        padding: 18px 0 22px;
+        border-top: 1px solid var(--c-line);
         display: flex;
-        justify-content: flex-end;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+        font-size: .85rem;
+        color: var(--c-text-3);
 
-        a {
-            color: #fff;
-            text-align: center;
+        p {
+            a {
+                color: var(--c-text-2);
+                font-weight: 500;
+                transition: color .2s;
 
-            i {
-                font-size: 3rem;
-                margin: 0 30px;
-                transition: all .3s;
+                &:hover { color: var(--c-accent); }
 
-                &:hover {
-                    filter: brightness(.8);
-                }
+                i { font-size: .95em; }
             }
 
-            img {
-                @media (max-width: 768px) {
-                    display: none;
-                }
-
-                image-rendering: pixelated;
-                object-fit: cover;
-                width: 120px;
-                -webkit-user-drag: none;
+            .ver {
+                padding: 2px 9px;
+                border-radius: 999px;
+                background: var(--hover-tint);
+                border: 1px solid var(--c-line);
+                color: var(--c-accent);
+                font-weight: 700;
+                font-size: .8rem;
             }
         }
     }

@@ -1,201 +1,336 @@
 <template>
-    <div class="slide">
-        <div class="prev" @click="PrevSlide">&#10094;</div>
-        <div class="text">
-            <h1>YunLiuCraft</h1>
-            <h2>一个温馨的服务器♥</h2>
-        </div>
-        <div>
-            <img v-for="(image, index) in images" :src="'/imgs/banner/' + image" :class="{ 'active': index === activeIndex }">
-        </div>
-        <div class="next" @click="NextSlide">&#10095;</div>
-        <div class="start" @click="Start">&or;</div>
+    <div class="hero-wrap">
+        <section class="hero">
+            <!-- 服务器实景 · 一张一张自动切换 -->
+            <div class="hero-bg" aria-hidden="true">
+                <img v-for="(img, i) in bgImages" :key="i" :src="'/imgs/banner/' + img" alt=""
+                    :style="{ animationDelay: (i * 8) + 's' }">
+            </div>
+            <!-- 遮罩: 压住实景, 保证文字可读 -->
+            <div class="hero-veil" aria-hidden="true"></div>
+
+            <!-- 像素云 · 漂浮在实景之上 -->
+            <PixelCloud class="c1" :pattern="cloudA" :size="16" :opacity=".11" />
+            <PixelCloud class="c2" :pattern="cloudB" :size="12" :opacity=".08" />
+            <PixelCloud class="c3" :pattern="cloudC" :size="10" :opacity=".06" />
+            <div class="stars" aria-hidden="true"></div>
+
+            <div class="inner">
+                <p class="eyebrow" v-reveal>EST. 2021 · 粘液科技公益生存服</p>
+                <h1 v-reveal="{ delay: 80 }">YunLiuCraft</h1>
+                <p class="tagline" v-reveal="{ delay: 160 }">这里的故事由你创造</p>
+                <div class="actions" v-reveal="{ delay: 240 }">
+                    <router-link class="btn-primary" to="/community">
+                        <i class="iconfont icon-love"></i> 加入我们
+                    </router-link>
+                    <router-link class="btn-secondary" to="/rule">
+                        <i class="iconfont icon-rule"></i> 阅读条约
+                    </router-link>
+                </div>
+                <!-- 服务器实时状态(每 5 分钟自动刷新) -->
+                <div class="status-row" v-reveal="{ delay: 280 }">
+                    <ServerStatus />
+                </div>
+            </div>
+
+            <!-- 数据条: 突出玩家最关心的信息 -->
+            <div class="stats glass" v-reveal="{ delay: 320 }">
+                <div class="stat"><b>无需正版</b><span>0 门槛注册</span></div>
+                <div class="stat"><b>{{ SERVER.version }}</b><span>Java 版</span></div>
+                <div class="stat"><b>20+</b><span>特色玩法</span></div>
+                <div class="stat"><b>文明模拟</b><span>主打玩法</span></div>
+            </div>
+
+            <a class="cue" href="#features" aria-label="向下滚动">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 5v14M12 19l6-6M12 19l-6-6" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </a>
+        </section>
     </div>
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted } from 'vue'
+import PixelCloud from './PixelCloud.vue'
+import ServerStatus from './ServerStatus.vue'
+import { SERVER } from '../config'
 
-const activeIndex = ref(0)
-// 图片在public/imgs/banner里
-// 直接放入图片名即可(要有后缀)
-const images = [
-    'banner1.jpg',
-    'banner2.jpg',
-    'banner3.jpg',
-    'banner4.jpg',
-    'banner5.jpg',
+// 背景实景: 5 张轮播, 每 8 秒切换一张
+const images = ['banner1.jpg', 'banner2.jpg', 'banner3.jpg', 'banner4.jpg', 'banner5.jpg']
+const bgImages = images
+
+// 三朵云的像素矩阵
+const cloudA = [
+    [0, 1, 1, 0],
+    [1, 1, 1, 1]
 ]
-let intervalId
-
-onMounted(() => {
-    startAutoPlay()
-})
-
-onUnmounted(() => {
-    stopAutoPlay()
-})
-
-function PrevSlide() {
-    stopAutoPlay(); // 停止自动轮播
-    if (activeIndex.value === 0) {
-        activeIndex.value = images.length - 1;
-    } else {
-        activeIndex.value--
-    }
-    startAutoPlay() // 重新启动自动轮播
-}
-
-function NextSlide() {
-    stopAutoPlay(); // 停止自动轮播
-    if (activeIndex.value === images.length - 1) {
-        activeIndex.value = 0
-    } else {
-        activeIndex.value++
-    }
-    startAutoPlay() // 重新启动自动轮播
-}
-
-function startAutoPlay() {
-    intervalId = setInterval(() => {
-        NextSlide()
-    }, 3000) // 每 3 秒切换一次轮播图
-}
-
-function stopAutoPlay() {
-    clearInterval(intervalId)
-}
-
-function Start(e) {
-    const ElParent = e.target.parentNode
-    scrollTo({
-        top: ElParent.offsetTop + ElParent.offsetHeight,
-        behavior: 'smooth'
-    }) // 移动到第一个部分
-}
+const cloudB = [
+    [0, 1, 1, 1, 0, 0],
+    [1, 1, 1, 1, 1, 1],
+    [0, 1, 1, 1, 1, 0]
+]
+const cloudC = [
+    [0, 0, 1, 1, 1, 0, 0],
+    [0, 1, 1, 1, 1, 1, 1, 0],
+    [1, 1, 1, 1, 1, 1, 1, 1]
+]
 </script>
 
 <style lang="less" scoped>
-@slide-bg-color: #fff;
-@slide-text-color: #fff;
-@slide-button-color: rgba(255, 255, 255, 0.6);
-@slide-button-hover-color: #fff;
+.hero-wrap {
+    border-bottom: 1px solid var(--c-line);
+}
 
-.slide {
+.hero {
     position: relative;
-    width: 100%;
-    height: 100vh;
+    min-height: 100vh;
+    padding: 150px 24px 64px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     overflow: hidden;
-    background: @slide-bg-color;
+    background: var(--c-sky);
 
-    .text {
-        z-index: 1;
+    // 实景背景 · 单张轮播(淡入淡出 + 缓推), 整体含蓄半透
+    .hero-bg {
         position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        color: @slide-text-color;
-        text-align: center;
+        inset: 0;
+        overflow: hidden;
+        z-index: 0;
+        opacity: var(--hero-bg-opacity);
 
-        h1 {
-            @media (max-width: 600px) {
-                font-size: 3.5rem;
-            }
-
-            @media (max-width: 425px) {
-                font-size: 2.5rem;
-            }
-
-            font-size: 5rem;
-        }
-
-        h2 {
-            @media (max-width: 425px) {
-                font-size: 1.3rem;
-            }
-
-            font-size: 2rem;
+        img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            animation: BgCycle 40s linear infinite;
+            will-change: opacity, transform;
+            user-select: none;
+            pointer-events: none;
         }
     }
 
-    img {
+    // 遮罩 · 让文字压得住画面
+    .hero-veil {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background: var(--hero-veil);
+    }
+
+    // 像素云 · 漂移
+    .c1 {
+        position: absolute;
+        top: 14%;
+        left: 7%;
+        z-index: 2;
+        animation: Drift 26s ease-in-out infinite alternate;
+    }
+
+    .c2 {
+        position: absolute;
+        top: 24%;
+        right: 8%;
+        z-index: 2;
+        animation: Drift 34s ease-in-out infinite alternate-reverse;
+    }
+
+    .c3 {
+        position: absolute;
+        bottom: 32%;
+        left: 15%;
+        z-index: 2;
+        animation: Drift 42s ease-in-out infinite alternate;
+    }
+
+    // 星光 · 闪烁
+    .stars {
         position: absolute;
         top: 0;
         left: 0;
-        width: 100%;
-        height: 100vh;
-        object-fit: cover;
-        opacity: 0;
-        transition: opacity 1s ease-in-out;
+        width: 700px;
+        height: 460px;
+        z-index: 2;
         pointer-events: none;
-        user-select: none;
-        background: @slide-bg-color;
-        filter: brightness(60%);
+
+        &::after {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 60px;
+            width: 2px;
+            height: 2px;
+            border-radius: 50%;
+            background: var(--c-star);
+            box-shadow:
+                90px 30px 0 -0.5px var(--c-star),
+                210px 90px 0 0 var(--c-star),
+                320px 40px 0 -0.5px var(--c-star),
+                430px 120px 0 0 var(--c-star),
+                540px 60px 0 -0.5px var(--c-star),
+                150px 170px 0 0 var(--c-star),
+                480px 200px 0 -0.5px var(--c-star),
+                260px 210px 0 0 var(--c-star),
+                600px 160px 0 0 var(--c-star),
+                40px 220px 0 -0.5px var(--c-star);
+            animation: Twinkle 3.2s ease-in-out infinite alternate;
+        }
     }
 
-    img.active {
+    .inner {
+        text-align: center;
+        max-width: 820px;
+        position: relative;
+        z-index: 3;
+
+        h1 {
+            margin-top: 18px;
+            font-size: clamp(3.2rem, 9vw, 5.6rem);
+            font-weight: 800;
+            letter-spacing: .02em;
+            line-height: 1.02;
+            text-shadow: 0 4px 24px rgba(0, 0, 0, .18);
+        }
+
+        .tagline {
+            margin-top: 18px;
+            font-size: clamp(1.08rem, 2.4vw, 1.3rem);
+            color: var(--c-text-2);
+        }
+
+        .actions {
+            margin-top: 36px;
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .status-row {
+            margin-top: 26px;
+            display: flex;
+            justify-content: center;
+        }
+    }
+
+    // 数据条(亚克力玻璃 · 透出背景实景)
+    .stats {
+        margin-top: 44px;
+        display: flex;
+        width: min(640px, 100%);
+        border: 1px solid var(--c-line);
+        border-radius: var(--r-md);
+        position: relative;
+        z-index: 3;
+
+        .stat {
+            flex: 1;
+            padding: 22px 12px;
+            text-align: center;
+
+            &+.stat { border-left: 1px solid var(--c-line); }
+
+            b {
+                font-size: 1.7rem;
+                font-weight: 700;
+                letter-spacing: -.02em;
+                color: var(--c-accent);
+                white-space: nowrap;
+            }
+
+            span {
+                display: block;
+                margin-top: 2px;
+                font-size: .85rem;
+                color: var(--c-text-3);
+            }
+        }
+    }
+
+    .cue {
+        margin-top: 52px;
+        color: var(--c-text-3);
+        transition: color .2s;
+        animation: Nudge 2.2s ease-in-out infinite;
+        position: relative;
+        z-index: 3;
+
+        svg { width: 26px; height: 26px; }
+
+        &:hover { color: var(--c-accent); }
+    }
+}
+
+@keyframes Drift {
+    from { transform: translateX(-5vw); }
+    to { transform: translateX(5vw); }
+}
+
+@keyframes Twinkle {
+    from { opacity: .35; }
+    to { opacity: 1; }
+}
+
+@keyframes BgCycle {
+
+    0% {
+        opacity: 0;
+        transform: scale(1.07);
+    }
+
+    3% {
         opacity: 1;
     }
 
-    .prev,
-    .next {
-        position: absolute;
-        top: 50%;
-        font-size: 5rem;
-        color: @slide-button-color;
-        cursor: pointer;
-        z-index: 2;
-        transition: all 0.3s;
-
-        &:hover {
-            color: @slide-button-hover-color;
-        }
-
-        &.prev {
-            @media (max-width: 600px) {
-                left: 10px;
-            } 
-            left: 20px;
-            transform: translateY(-50%);
-        }
-
-        &.next {
-            @media (max-width: 600px) {
-                right: 10px;
-            } 
-            right: 20px;
-            transform: translateY(-50%);
-        }
+    // 缓推: 从 1.07 慢慢缩到 1
+    17% {
+        opacity: 1;
+        transform: scale(1);
     }
 
-    .start {
-        position: absolute;
-        left: 50%;
-        bottom: 0;
-        font-size: 4rem;
-        transform: translateX(-50%);
-        cursor: pointer;
-        z-index: 1;
-        animation: StartBtn 1.3s infinite ease;
-        color: @slide-button-color;
-        transition: all 0.3s;
-
-        &:hover {
-            color: @slide-button-hover-color;
-        }
+    22% {
+        opacity: 0;
+        transform: scale(1);
     }
 
+    100% {
+        opacity: 0;
+        transform: scale(1);
+    }
 }
 
-@keyframes StartBtn {
+@keyframes Nudge {
 
-    0%,
-    100% {
-        transform: translate(-50%, 0);
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(6px); }
+}
+
+@media (max-width: 860px) {
+    .hero { padding-top: 120px; }
+
+    .hero .stats {
+        flex-wrap: wrap;
+
+        .stat {
+            flex: 1 1 50%;
+
+            &:nth-child(3) { border-left: none; }
+            &:nth-child(n+3) { border-top: 1px solid var(--c-line); }
+        }
     }
+}
 
-    50% {
-        transform: translate(-50%, -5px);
+@media (prefers-reduced-motion: reduce) {
+
+    .hero .hero-bg img {
+        animation: none;
+
+        &:first-child { opacity: 1; }
     }
 }
 </style>

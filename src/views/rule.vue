@@ -1,29 +1,40 @@
 <template>
-    <div class="banner">
-        <img src="/imgs/banner/banner3.jpg" alt="banner">
-        <h1>群聊规则 | 玩家条约</h1>
-        <p>{{ Txtlength }}</p>
-        <p>此条约不一定为最新，部分信息可能已发生改变，请到QQ群内查看最新条约。</p>
-    </div>
-    <div class="content">
-        <div class="toc">
-            <p><i class="iconfont icon-folder"></i>文档目录</p>
-            <ul ref="Folderel">
-                <li @click="toggleDoc" class="active">1. 群聊规则</li>
-                <li @click="toggleDoc">2. 玩家条约</li>
-            </ul>
-            <hr>
-            <p><i class="iconfont icon-list"></i>目录</p>
-            <ul>
-                <li v-if="IsLoaded" class="iconfont icon-loader"></li>
-                <li @click="tocScrollTo(index)" v-for="(item, index) in toclist" :key="index">{{ item }}</li>
-            </ul>
+    <div class="page-rule">
+        <div class="page-head">
+            <div class="bg" aria-hidden="true">
+                <img src="/imgs/banner/banner3.jpg" alt="">
+            </div>
+            <div class="inner">
+                <span class="eyebrow">Documents</span>
+                <h1>群聊规则 | 玩家条约</h1>
+                <p class="meta">
+                    <span>{{ Txtlength }}</span>
+                    <span class="dot"></span>
+                    <span>此条约不一定为最新, 请到QQ群内查看最新版本</span>
+                </p>
+            </div>
         </div>
-        <div class="mdcontent" v-html="Mdcontent"></div>
+
+        <div class="content">
+            <div class="toc glass" v-reveal>
+                <p class="toc-title"><i class="iconfont icon-folder"></i>文档目录</p>
+                <ul ref="Folderel">
+                    <li @click="toggleDoc" class="active">1. 群聊规则</li>
+                    <li @click="toggleDoc">2. 玩家条约</li>
+                </ul>
+                <div class="toc-divider"></div>
+                <p class="toc-title"><i class="iconfont icon-list"></i>章节</p>
+                <ul>
+                    <li v-if="IsLoaded" class="iconfont icon-loader"></li>
+                    <li @click="tocScrollTo(index)" v-for="(item, index) in toclist" :key="index">{{ item }}</li>
+                </ul>
+            </div>
+            <div class="mdcontent" v-html="Mdcontent"></div>
+        </div>
+        <BackToTop />
     </div>
-    <BackToTop />
 </template>
-  
+
 <script setup>
 import BackToTop from '../components/BackToTop.vue'
 import { ref, onMounted } from "vue"
@@ -31,32 +42,32 @@ import markdownIt from "markdown-it"
 import { useToast } from 'vue-toast-notification'
 import '../styles/markdown.less'
 
-let Mdcontent = ref(`<h1>文档读取中...</h1><div class="iconfont icon-loader" style="width: fit-content;margin: 10px auto;font-size: 5rem;animation: Roate 3s infinite linear;"></div>`)
+let Mdcontent = ref(`<h1>文档读取中...</h1><div class="iconfont icon-loader" style="width: fit-content;margin: 10px auto;font-size: 3rem;color:var(--c-text-3);animation: Roate 2.5s infinite linear;"></div>`)
 let toclist = ref([])
 let Folderel = ref(null)
 let IsLoaded = ref(true)
 let Docname = 'Group'
-let Txtlength
+let Txtlength = ref('')
 
 // 默认使Toast位于右上角
-const Toast = useToast({ position: 'top-right',pauseOnHover: false })
+const Toast = useToast({ position: 'top-right', pauseOnHover: false })
 const Mdrender = new markdownIt()
 
 async function renderMarkdown() {
     // 显示Loader 清空toc列表
     toclist.value = []
-    Mdcontent.value = `<h1>文档读取中...</h1><div class="iconfont icon-loader" style="width: fit-content;margin: 10px auto;font-size: 5rem;animation: Roate 3s infinite linear;"></div>`
+    Mdcontent.value = `<h1>文档读取中...</h1><div class="iconfont icon-loader" style="width: fit-content;margin: 10px auto;font-size: 3rem;color:var(--c-text-3);animation: Roate 2.5s infinite linear;"></div>`
     IsLoaded.value = true
     // 异步加载文档文件
     await fetch(`/rules/YunLiuCraft${Docname}Rules.md`)
         .then(response => response.text())
         .then((data) => {
-            Txtlength = `本篇文档约 ${Math.round(data.replace(/\n|\r/gi, "").length / 100) / 10}K 字` // 四舍五入出文字数量
+            Txtlength.value = `本篇文档约 ${Math.round(data.replace(/\n|\r/gi, "").length / 100) / 10}K 字`
             Mdcontent.value = Mdrender.render(data)
             // 将字符串解析为DOM
             const MDdom = new DOMParser().parseFromString(Mdcontent.value, "text/html")
             for (let i = 0; i < MDdom.querySelectorAll('h2').length; i++) {
-                toclist.value.push(i + 1 + '. ' + MDdom.querySelectorAll('h2')[i].innerHTML) // 推送DOM内容至toclist 
+                toclist.value.push(i + 1 + '. ' + MDdom.querySelectorAll('h2')[i].innerHTML)
             }
             // 加载完毕隐藏loader
             IsLoaded.value = false
@@ -66,9 +77,9 @@ async function renderMarkdown() {
         })
 }
 
-// 滚动到某个元素处
+// 滚动到某个元素处 (不依赖具体层级路径,避免结构调整后失效)
 function tocScrollTo(id) {
-    document.querySelectorAll('#app > main > div.content > div.mdcontent > h2')[id].scrollIntoView({ behavior: 'smooth', block: "center" })
+    document.querySelectorAll('.mdcontent > h2')[id].scrollIntoView({ behavior: 'smooth', block: "center" })
 }
 
 // 切换doc
@@ -76,7 +87,7 @@ function toggleDoc(e) {
     if (e.target.classList == 'active') {
         return
     }
-    document.querySelector('.mdcontent').scrollIntoView(true,{ behavior: 'smooth'})
+    document.querySelector('.mdcontent').scrollIntoView(true, { behavior: 'smooth' })
     Folderel.value.querySelector('.active').classList = ''
     if (Docname == 'Group') {
         Folderel.value.querySelectorAll('li')[1].classList = 'active'
@@ -94,12 +105,71 @@ onMounted(() => {
 </script>
 
 <style lang="less" scoped>
-// banner的样式迁移到base.less了(63行)
+.page-head {
+    position: relative;
+    padding: 150px 24px 56px;
+    background: var(--c-bg-soft);
+    border-bottom: 1px solid var(--c-line);
+    overflow: hidden;
+
+    // 实景背景 · 极淡垫底
+    .bg {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: .14;
+        }
+
+        &::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, transparent 30%, var(--c-bg) 135%);
+        }
+    }
+
+    .inner {
+        position: relative;
+        max-width: 1200px;
+        margin: 0 auto;
+
+        h1 {
+            margin-top: 14px;
+            font-size: clamp(1.9rem, 4vw, 2.6rem);
+            font-weight: 700;
+            letter-spacing: -.02em;
+        }
+
+        .meta {
+            margin-top: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: .92rem;
+            color: var(--c-text-3);
+
+            .dot {
+                width: 3px;
+                height: 3px;
+                border-radius: 50%;
+                background: var(--c-text-3);
+            }
+        }
+    }
+}
+
 .content {
-    width: 100vw;
-    margin: 40px 0;
+    max-width: 1200px;
+    margin: 48px auto 72px;
+    padding: 0 24px;
     display: flex;
     justify-content: center;
+    gap: 24px;
     position: relative;
 
     @media (max-width: 425px) {
@@ -107,82 +177,86 @@ onMounted(() => {
     }
 
     .toc {
-        @media (max-width: 768px) {
-            width: 100px;
-        }
+        @media (max-width: 768px) { width: 132px; }
 
         @media (max-width: 425px) {
             position: unset;
-            padding: 40px;
-            width: 60vw;
-            border-radius: 20px;
-            margin-bottom: 20px;
+            padding: 18px;
+            width: 100%;
+            margin-bottom: 8px;
         }
 
-        transition: all .3s;
         position: sticky;
-        top: 120px;
-        left: 5px;
-        width: 200px;
+        top: 84px;
+        left: 0;
+        width: 230px;
         height: fit-content;
-        padding: 10px;
-        border-radius: 10px;
-        background-color: #fff;
-        box-shadow: 0 12px 15px 0 rgba(0, 0, 0, 0.24),
-        0 17px 50px 0 rgba(0, 0, 0, 0.19);
+        padding: 16px;
+        border-radius: var(--r-md);
+        border: 1px solid var(--c-line);
 
-        p {
-            @media (max-width: 768px) {
-                font-size: 1.1rem;
-            }
-
-            font-size: 1.5rem;
+        .toc-title {
+            font-size: .95rem;
+            font-weight: 600;
+            color: var(--c-text);
 
             i {
-                margin-right: 5px;
+                margin-right: 6px;
+                color: var(--c-accent);
             }
         }
 
-        ul {
-            li {
-                border-radius: 5px;
-                color: #000;
-                transition: all .3s;
-                margin: 5px 0;
-                width: fit-content;
-                cursor: pointer;
+        .toc-divider {
+            height: 1px;
+            background: var(--c-line);
+            margin: 14px 0;
+        }
 
-                &.icon-loader {
-                    margin: 10px auto;
-                    font-size: 5rem;
-                    animation: Roate 3s infinite linear;
-                }
+        ul li {
+            color: var(--c-text-2);
+            transition: color .2s, background .2s;
+            margin: 2px 0;
+            padding: 6px 8px;
+            border-radius: var(--r-sm);
+            cursor: pointer;
+            font-size: .88rem;
+            line-height: 1.5;
 
-                &.active {
-                    color: #0366d6;
-                    font-weight: 500;
-                }
+            &.icon-loader {
+                margin: 12px auto;
+                font-size: 2.4rem;
+                color: var(--c-text-3);
+                animation: Roate 2.5s infinite linear;
+            }
 
-                &:not(.active, .icon-loader):hover {
-                    color: #30a9de;
-                    font-weight: 500;
-                }
+            &.active {
+                color: var(--c-text);
+                font-weight: 600;
+                background: var(--c-surface-2);
+            }
+
+            &:not(.active, .icon-loader):hover {
+                color: var(--c-text);
+                background: var(--c-surface-2);
             }
         }
     }
 
     .mdcontent {
         margin: auto;
-        border-radius: 20px;
+        border-radius: var(--r-lg);
         padding: 40px;
-        width: 60vw;
+        width: min(64vw, 840px);
+
+        @media (max-width: 425px) {
+            width: 100%;
+            padding: 24px;
+        }
+
         // 为了防止闪屏才设置的minheight
         min-height: 100vh;
-        background-color: #fff;
-        box-shadow: 0 12px 15px 0 rgba(0, 0, 0, 0.24),
-            0 17px 50px 0 rgba(0, 0, 0, 0.19);
+        background: var(--c-surface);
+        border: 1px solid var(--c-line);
     }
 }
-
-// Markdown渲染出来的HTML需要单独写样式scoped显示不出来 所以请移步至styles/markdown.css
 </style>

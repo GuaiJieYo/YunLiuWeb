@@ -6,6 +6,8 @@ const Ban = () => import('../views/ban.vue')
 const Rule = () => import('../views/rule.vue')
 const FeedBack = () => import('../views/feedback.vue')
 const Surprise = () => import('../views/surprise.vue')
+const News = () => import('../views/news.vue')
+const Community = () => import('../views/community.vue')
 const NotFound = () => import('../views/notfound.vue')
 
 // 路由列表
@@ -16,6 +18,22 @@ const routes = [
     component: Home,
     meta: {
       title: '主页'
+    }
+  },
+  {
+    path: '/news',
+    name: 'news',
+    component: News,
+    meta: {
+      title: '资讯与编年史'
+    }
+  },
+  {
+    path: '/community',
+    name: 'community',
+    component: Community,
+    meta: {
+      title: '社区'
     }
   },
   {
@@ -62,20 +80,26 @@ const routes = [
 
 // 创建路由实例
 const router = createRouter({
-  history: createWebHistory(), // 使用的是历史记录模式 对SEO友善点
-  routes
+  history: createWebHistory(), // 历史记录模式 对SEO友善
+  routes,
+  // 滚动行为: 支持 /#anchor 单页锚点定位
+  scrollBehavior(to, from, savedPosition) {
+    if (to.hash) {
+      return { el: to.hash, behavior: 'smooth', top: 84 }
+    }
+    if (savedPosition) return savedPosition
+    return { top: 0 }
+  }
 })
 
 router.beforeEach((to, from, next) => {
   Progress.start() // 启用加载条
   window.document.title = `${to.meta.title} - YunLiuCraft`
-  scrollTo({ top: 0, behavior: 'smooth' }) // 自动回滚到最顶部
   next()
 })
 
 router.afterEach(() => {
-  // 关闭加载条
-  Progress.close()
+  Progress.close() // 关闭加载条
 })
 
 export default router

@@ -1,97 +1,273 @@
 /*
-*   全局样式库
-*   By: GuaiJie
+*   YunLiuCraft · 设计系统 v4
+*   主色调: 橙 / 黄 (服务器主题色)
+*   双主题: 暗色「暖夜琥珀」(默认) / 亮色「晨光暖白」
+*   质感: 亚克力玻璃(backdrop-filter), 不支持时自动降级实底
 */
 
-// CDN出了点问题 暂时不用自定义字体
-// @font-face {
-//   font-family: 'jyhphy';
-//   src: url('https://jsd.cdn.zzko.cn/gh/GuaiJieYo/YunLiuWeb@main/src/fonts/jyhphy.woff2') format('woff2'); // 使用国内jsdelivr镜像
-// }
+// ---------- 暗色主题(默认) · 暖夜琥珀 ----------
+:root {
+    --c-bg: #0e0b08;            // 暖夜底
+    --c-bg-soft: #14100b;       // 页头/天空背景
+    --c-surface: #171310;       // 实底卡面
+    --c-surface-2: #1f1a15;     // 次级面
+    --c-line: #2b231a;          // 细线
+    --c-line-strong: #3f3325;   // 强线
+    --c-text: #f3eee6;          // 主文字
+    --c-text-2: #b5aa9a;        // 次文字
+    --c-text-3: #877b6b;        // 弱文字
+    --c-accent: #fbbf24;        // 琥珀黄(主强调)
+    --c-accent-strong: #f59e0b; // 深琥珀(hover)
+    --c-on-accent: #221503;     // 橙底上的文字
+    --c-green: #4ade80;         // 在线绿
+    --c-sky: #100c08;           // 夜空
+    --c-cloud: #e6d2ab;         // 暖白云
+    --c-star: #d9c8a4;          // 星光
+    --hero-veil: rgba(16, 12, 8, .42);   // Hero 实景图上的遮罩(保证文字可读)
+    --hero-bg-opacity: .85;              // Hero 实景图整体含蓄程度
 
-// 使用Google 思源黑体
-@import url('https://fonts.loli.net/css?family=Noto+Sans+SC');
+    // 玻璃(云母+毛玻璃)层: 底色更实, 叠加细腻噪点纹理
+    --glass-header: rgba(14, 11, 8, .72);
+    --glass-header-scrolled: rgba(14, 11, 8, .86);
+    --glass-card: rgba(26, 21, 15, .68);
+    --glass-strong: rgba(23, 19, 14, .88);
+    --blur: blur(18px) saturate(1.35);
+    --blur-nav: blur(20px) saturate(1.5);
 
-* {
-  margin: 0;
-  padding: 0;
-  scroll-behavior: smooth;
-  font-family: 'Noto Sans SC', 'jyhphy', 'Microsoft YaHei', sans-serif;
+    // 交互
+    --hover-tint: rgba(255, 255, 255, .045);
+    --scroll-thumb: #3c3123;
+    --scroll-thumb-hover: #57452e;
+    --btn-shadow: 0 10px 28px rgba(245, 158, 11, .22);
+
+    // 几何与动效(药丸派: sm 胶囊化, md/lg 大圆弧)
+    --r-sm: 999px;
+    --r-md: 24px;
+    --r-lg: 32px;
+    --ease: cubic-bezier(.22, .61, .36, 1);
+    // 灵动岛 morph 专用: 前段极快、尾段极缓, 落位干净不拖泥带水
+    --ease-island: cubic-bezier(.32, .9, .28, 1);
+    --shadow-sm: 0 2px 12px rgba(0, 0, 0, .35);
+    --shadow-lg: 0 16px 44px rgba(0, 0, 0, .5);
+
+    --font-stack: 'MiSans VF', 'MiSans', -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
 }
+
+// ---------- 亮色主题 · 晨光暖白 ----------
+html.light {
+    --c-bg: #faf7f1;
+    --c-bg-soft: #fdf2df;
+    --c-surface: #ffffff;
+    --c-surface-2: #f7f0e4;
+    --c-line: #eae1d1;
+    --c-line-strong: #d8c9b0;
+    --c-text: #241c11;
+    --c-text-2: #6d6151;
+    --c-text-3: #9a8d7a;
+    --c-accent: #ea580c;        // 深橙(亮底上对比充足)
+    --c-accent-strong: #c2410c;
+    --c-on-accent: #fff7ed;
+    --c-green: #16a34a;
+    --c-sky: #f7ecd6;           // 米黄天空
+    --c-cloud: #ffffff;         // 白云
+    --c-star: #dfc48e;
+    --hero-veil: rgba(247, 236, 214, .48);
+    --hero-bg-opacity: .88;
+
+    --glass-header: rgba(250, 247, 241, .74);
+    --glass-header-scrolled: rgba(250, 247, 241, .88);
+    --glass-card: rgba(255, 255, 255, .72);
+    --glass-strong: rgba(255, 255, 255, .9);
+
+    --hover-tint: rgba(0, 0, 0, .04);
+    --scroll-thumb: #d8c9b0;
+    --scroll-thumb-hover: #c2ae8c;
+    --btn-shadow: 0 10px 26px rgba(234, 88, 12, .24);
+
+    --shadow-sm: 0 2px 12px rgba(120, 90, 40, .08);
+    --shadow-lg: 0 16px 44px rgba(120, 90, 40, .14);
+}
+
+// ---------- 基础 ----------
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
 
 body {
-  background-color: #f9f9f9;
+    font-family: var(--font-stack);
+    background: var(--c-bg);
+    color: var(--c-text);
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
 }
 
-ul:not(.content .mdcontent *) {
-  list-style: none;
+// 云母纹理: 极淡的细噪点平铺在页面底层, 让玻璃与底色更接近真实材质
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
 }
 
-// 禁用滚动条(因为懒得写滚动条的样式XD)
-::-webkit-scrollbar {
-  width: 0;
+a { color: inherit; text-decoration: none; }
+ul, ol { list-style: none; }
+img { max-width: 100%; }
+button, input { font-family: inherit; }
+
+::selection { background: rgba(251, 191, 36, .3); }
+
+// 滚动条
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--c-bg); }
+::-webkit-scrollbar-thumb {
+    background: var(--scroll-thumb);
+    border-radius: 10px;
+    border: 2px solid var(--c-bg);
+}
+::-webkit-scrollbar-thumb:hover { background: var(--scroll-thumb-hover); }
+
+// 锚点定位时预留导航高度
+[id] { scroll-margin-top: 84px; }
+
+// 主题切换瞬间的全局颜色过渡
+html.theme-fade {
+    & *, & *::before, & *::after {
+        transition: background-color .3s ease, border-color .3s ease,
+            color .3s ease, fill .3s ease, box-shadow .3s ease !important;
+    }
 }
 
-main {
-  background: #f9f9f9;
+// ---------- 亚克力玻璃工具类 ----------
+.glass {
+    background: var(--glass-card);
+
+    @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+        backdrop-filter: var(--blur);
+        -webkit-backdrop-filter: var(--blur);
+    }
+
+    @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+        background: var(--c-surface);
+    }
 }
 
-a[href] {
-  text-decoration: none;
+// ---------- 通用按钮 ----------
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--c-accent);
+    color: var(--c-on-accent);
+    border: 1px solid var(--c-accent);
+    font-size: 1rem;
+    font-weight: 700;
+    padding: 12px 26px;
+    border-radius: var(--r-sm);
+    transition: transform .2s var(--ease), box-shadow .2s, background .2s;
+
+    i { font-size: 1.05em; }
+
+    &:hover {
+        transform: translateY(-2px);
+        background: var(--c-accent-strong);
+        border-color: var(--c-accent-strong);
+        box-shadow: var(--btn-shadow);
+    }
+
+    &:active {
+        transform: translateY(0) scale(.98);
+        box-shadow: none;
+    }
 }
 
-img {
-  -webkit-user-drag: none;
-  user-select: none;
+.btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    // 毛玻璃垫底: 让次级按钮在实景背景上不显得"空荡荡"
+    background: var(--glass-card);
+    color: var(--c-text);
+    border: 1px solid var(--c-line-strong);
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 12px 26px;
+    border-radius: var(--r-sm);
+    backdrop-filter: var(--blur);
+    -webkit-backdrop-filter: var(--blur);
+    transition: border-color .2s, background .2s, transform .2s var(--ease);
+
+    i { font-size: 1.05em; }
+
+    &:hover {
+        border-color: var(--c-accent);
+        background: var(--hover-tint);
+        transform: translateY(-2px);
+    }
+
+    &:active { transform: scale(.98); }
 }
 
-// 渐出动画 使用vue原生<transition>
-.Fade-enter-active,
-.Fade-leave-active {
-  transition: opacity .5s;
+// ---------- 章节头 ----------
+.eyebrow {
+    display: inline-block;
+    font-size: .82rem;
+    font-weight: 600;
+    letter-spacing: .14em;
+    color: var(--c-accent);
+    text-transform: uppercase;
 }
 
-.Fade-enter,
-.Fade-leave-to {
-  opacity: 0;
+.section-head {
+    h2 {
+        margin-top: 14px;
+        font-size: clamp(1.8rem, 3.4vw, 2.5rem);
+        font-weight: 700;
+        letter-spacing: -.02em;
+        line-height: 1.25;
+    }
+
+    .sub {
+        margin-top: 10px;
+        color: var(--c-text-2);
+        font-size: 1.02rem;
+    }
 }
 
-// 旋转动画 适用于rule页的icon-loader
+// ---------- v-reveal 滚动渐入(与 plugins/reveal.js 配套) ----------
+.reveal {
+    opacity: 0;
+    transform: translateY(26px);
+    transition: opacity .7s var(--ease), transform .7s var(--ease);
+    will-change: opacity, transform;
+}
+
+.reveal-left { transform: translateX(-32px); }
+.reveal-right { transform: translateX(32px); }
+.reveal-zoom { transform: scale(.92); }
+
+.reveal-visible {
+    opacity: 1;
+    transform: none;
+}
+
+// loader 旋转动画
 @keyframes Roate {
-  from {
-    transform: rotate(0);
-  }
-
-  to {
-    transform: rotate(360deg);
-  }
+    to { transform: rotate(360deg); }
 }
 
-// ban和rule的头图样式
-.banner {
-  width: 100vw;
-  height: 500px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
-  color: #fff;
-  text-align: center;
-  overflow: hidden;
-  position: relative;
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
 
-  h1,
-  p {
-    z-index: 5;
-  }
-
-  img {
-    filter: brightness(60%);
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-  }
+    .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
 }

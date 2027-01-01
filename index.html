@@ -1,4 +1,4 @@
-<!-- 
+<!--
 网页由:GuaiJie编写
 开源地址:https://github.com/GuaiJieYo/YunLiuWeb
 遵循Apache License 2.0开源协议
@@ -9,9 +9,23 @@
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="YunLiuCraft一个温馨的服务器♥">
-  <meta name="keywords" content="YunLiu,我的世界,服务器,YunLiuCraft">
-  <title>YunLiuCraft - 新征程！</title>
+  <meta name="description" content="YunLiuCraft 一个温馨的服务器♥ 以休闲、养老、交友为核心的粘液科技公益生存服 · 无需正版 · 无年龄限制 · 原创主城龙渊城 · 2026 荣耀重启">
+  <meta name="keywords" content="YunLiu,我的世界,服务器,YunLiuCraft,Minecraft,云琉世界,粘液科技,龙渊城,星露谷">
+  <meta name="theme-color" content="#0e0b08">
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <!-- 防闪: 在样式加载前根据 localStorage/系统偏好 预置主题 class -->
+  <script>
+    try {
+      var t = localStorage.getItem('yl-theme')
+      if (t !== 'dark' && t !== 'light') {
+        t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+      }
+      if (t === 'light') document.documentElement.classList.add('light')
+    } catch (e) { }
+  </script>
+  <!-- 防白闪: 底色跟随主题 -->
+  <style>html{background:#0e0b08}html.light{background:#faf7f1}</style>
+  <title>YunLiuCraft - 一个温馨的服务器</title>
 </head>
 <body>
   <noscript>

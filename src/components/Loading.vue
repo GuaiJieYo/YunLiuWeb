@@ -1,16 +1,15 @@
 <template>
     <transition name="Fade">
         <div v-if="IsLoaded" class="LoadingBox">
-            <div class="Loading">
-                <span v-for="item in 4" :key="item"></span>
-            </div>
+            <img class="logo" src="/imgs/logo.png" alt="YunLiuCraft" draggable="false">
             <div class="Text">
                 <h2>网页加载中</h2>
-                <p>加载图片等资源需要较长时间,请耐心等待</p>
+                <p>加载图片等资源需要较长时间, 请耐心等待</p>
             </div>
         </div>
     </transition>
 </template>
+
 <script setup>
 import { ref, onMounted } from 'vue'
 
@@ -24,6 +23,7 @@ onMounted(() => {
     window.onload = hiddenLoadingBox
 })
 </script>
+
 <style lang="less" scoped>
 .LoadingBox {
     z-index: 9999;
@@ -32,67 +32,49 @@ onMounted(() => {
     position: fixed;
     top: 0;
     left: 0;
-    background: #f9f9f9;
+    background: var(--c-bg);
+
+    .logo {
+        position: relative;
+        top: 40%;
+        margin: 0 auto;
+        display: block;
+        width: 96px;
+        height: 86px;
+        object-fit: contain;
+        animation: Float 2.4s ease-in-out infinite;
+    }
 
     .Text {
         position: relative;
-        top: 50%;
+        top: 46%;
         left: 50%;
         transform: translateX(-50%);
         text-align: center;
 
         h2 {
-            font-weight: normal;
-            font-size: 3rem;
-            margin-bottom: 5px;
+            font-weight: 600;
+            font-size: 1.4rem;
+            margin-bottom: 6px;
+            color: var(--c-text);
         }
 
         p {
-            font-size: 1.5rem;
+            font-size: .92rem;
+            color: var(--c-text-3);
         }
     }
+}
 
-    .Loading {
-        width: 76px;
-        display: flex;
-        flex-wrap: wrap;
-        position: relative;
-        top: 45%;
-        margin: 0 auto;
-        animation: rotate 3s linear infinite;
+// 香蕉云悬浮(带轻微摇摆)
+@keyframes Float {
 
-        span {
-            width: 32px;
-            height: 32px;
-            margin: 3px;
-        }
-
-        span:nth-child(1) {
-            background-color: #e5efc1;
-            border-radius: 50% 50% 0 50%;
-        }
-
-        span:nth-child(2) {
-            background-color: #a2d5ab;
-            border-radius: 50% 50% 50% 0;
-        }
-
-        span:nth-child(3) {
-            background-color: #39aea9;
-            border-radius: 50% 0 50% 50%;
-        }
-
-        span:nth-child(4) {
-            background-color: #557b83;
-            border-radius: 0 50% 50% 50%;
-        }
+    0%, 100% {
+        transform: translateY(0) rotate(-3deg);
     }
 
-    @keyframes rotate {
-        to {
-            transform: rotate(360deg);
-        }
+    50% {
+        transform: translateY(-14px) rotate(3deg);
     }
-
 }
 </style>

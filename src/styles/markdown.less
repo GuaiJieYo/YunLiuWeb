@@ -1,39 +1,113 @@
-// Markdown样式文件
-// 以防样式弄混 只能在.content > .mdcontent里面用
+// Markdown 文档样式(仅作用于 .content > .mdcontent)
 .content>.mdcontent {
+    color: var(--c-text);
+
     h1 {
         text-align: center;
-        font-size: 3rem;
+        font-size: 2rem;
+        font-weight: 700;
+        letter-spacing: -.02em;
+        padding-bottom: 18px;
+        margin-bottom: 28px;
+        border-bottom: 1px solid var(--c-line);
     }
 
     h2 {
         width: fit-content;
+        margin-top: 36px;
+        font-size: 1.4rem;
+        font-weight: 700;
+        padding-bottom: 8px;
+        border-bottom: 1px solid var(--c-line);
 
         &::before {
             content: '§';
             margin-right: 10px;
             opacity: 0;
-            transition: all .3s;
+            color: var(--c-accent);
+            transition: opacity .2s;
         }
 
-        &:hover::before {
-            opacity: 1;
-        }
+        &:hover::before { opacity: 1; }
     }
 
     h3 {
-        margin: 3px 0;
+        margin: 18px 0 8px;
+        font-size: 1.15rem;
+        color: var(--c-text);
     }
 
     hr {
-        // 分隔符
-        margin: 5px 0;
+        margin: 20px 0;
         height: 1px;
-        background-color: #00000030;
+        background-color: var(--c-line);
         border: none;
     }
 
     p {
-        margin: 3px 0;
+        margin: 8px 0;
+        line-height: 1.85;
+        color: var(--c-text-2);
+    }
+
+    ul, ol {
+        margin: 8px 0;
+        padding-left: 22px;
+
+        li {
+            margin: 6px 0;
+            line-height: 1.8;
+            color: var(--c-text-2);
+        }
+    }
+
+    ul li { list-style: disc; }
+    ol li { list-style: decimal; }
+
+    a {
+        color: var(--c-accent);
+
+        &:hover {
+            color: var(--c-accent-deep);
+            text-decoration: underline;
+        }
+    }
+
+    code {
+        background: var(--c-surface-2);
+        border: 1px solid var(--c-line);
+        color: var(--c-accent);
+        padding: 2px 7px;
+        border-radius: var(--r-sm);
+        font-size: .9em;
+    }
+
+    blockquote {
+        margin: 14px 0;
+        padding: 10px 18px;
+        border-left: 3px solid var(--c-accent-deep);
+        background: var(--c-surface-2);
+        border-radius: 0 var(--r-sm) var(--r-sm) 0;
+        color: var(--c-text-2);
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 14px 0;
+        font-size: .95rem;
+
+        th, td {
+            border: 1px solid var(--c-line);
+            padding: 8px 12px;
+            text-align: left;
+            color: var(--c-text-2);
+        }
+
+        th {
+            background: var(--c-surface-2);
+            color: var(--c-text);
+            font-weight: 600;
+        }
     }
 }

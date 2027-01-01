@@ -1,7 +1,28 @@
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
+import { execSync } from 'node:child_process'
+
+// 版本号现场从 git 读取: 构建时的 commit 即版本, 不再手工维护
+function gitVersion() {
+    const REPO_URL = 'https://github.com/GuaiJieYo/YunLiuWeb'
+    try {
+        return {
+            id: execSync('git rev-parse HEAD', { encoding: 'utf8' }).trim(),
+            sid: execSync('git rev-parse --short HEAD', { encoding: 'utf8' }).trim(),
+            date: execSync('git log -1 --format=%cs', { encoding: 'utf8' }).trim(),
+            message: execSync('git log -1 --format=%s', { encoding: 'utf8' }).trim(),
+            url: `${REPO_URL}/commit/` + execSync('git rev-parse HEAD', { encoding: 'utf8' }).trim()
+        }
+    } catch {
+        // 无 git 环境(如直接下载源码构建): 给出可识别的占位
+        return { id: '', sid: 'dev', date: '', message: '本地构建(未取到 git 信息)', url: REPO_URL }
+    }
+}
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [vue()],
+    plugins: [vue()],
+    define: {
+        __VERSION__: JSON.stringify(gitVersion())
+    }
 })
