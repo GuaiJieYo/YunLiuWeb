@@ -3,9 +3,9 @@
         <div class="inner">
             <div class="brand">
                 <div class="logo">
-                    <!-- 黑字版(亮色主题) / 白字版(暗色主题), 双图叠放交叉溶解 -->
-                    <img class="on-dark" src="/imgs/logo-light.svg" alt="YunLiuCraft LOGO" draggable="false">
-                    <img class="on-light" src="/imgs/logo-dark.svg" alt="YunLiuCraft LOGO" draggable="false">
+                    <!-- 完整版带字 LOGO(图形 + YunLiuCraft): 黑字版(亮色主题) / 白字版(暗色主题), 双图叠放交叉溶解 -->
+                    <img class="on-dark" src="/imgs/logo-word-on-dark.png" alt="YunLiuCraft" draggable="false">
+                    <img class="on-light" src="/imgs/logo-word-on-light.png" alt="YunLiuCraft" draggable="false">
                 </div>
                 <p class="slogan">跃迁门已经打开, 云琉一号正在等你。<br>这里的故事, 由你创造。</p>
             </div>
@@ -14,7 +14,7 @@
                 <p class="title">页面</p>
                 <router-link to="/">主页</router-link>
                 <router-link to="/news">资讯</router-link>
-                <router-link to="/history">编年史</router-link>
+                <router-link to="/history">文明史</router-link>
                 <router-link to="/community">社区</router-link>
             </div>
 
@@ -89,7 +89,8 @@ const List = [
 
             img {
                 grid-area: 1 / 1;
-                height: 58px;
+                // 带字完整版为横长构图(约 3.4:1), 44px 高与顶栏 38px 形成主次层次
+                height: 44px;
                 width: auto;
                 object-fit: contain;
                 user-select: none;

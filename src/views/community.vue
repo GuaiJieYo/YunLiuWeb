@@ -126,7 +126,7 @@ import { SERVER } from '../config'
     .qr {
         position: absolute;
         right: 24px;
-        bottom: 24px;
+        top: 24px;
         width: 108px;
         border-radius: 10px;
         border: 1px solid var(--c-line);

@@ -55,10 +55,11 @@
 import PixelCloud from './PixelCloud.vue'
 import ServerStatus from './ServerStatus.vue'
 import { SERVER } from '../config'
+// 轮播图清单: 用本地管理工具(npm run admin)的"轮播图"页签维护, 可上传/排序/增删
+import banners from '../data/banners.json'
 
-// 背景实景: 5 张轮播, 每 8 秒切换一张
-const images = ['banner1.jpg', 'banner2.jpg', 'banner3.jpg', 'banner4.jpg', 'banner5.jpg']
-const bgImages = images
+// 背景实景: 顺序即轮播顺序, 每 8 秒切换一张
+const bgImages = banners
 
 // 三朵云的像素矩阵
 const cloudA = [

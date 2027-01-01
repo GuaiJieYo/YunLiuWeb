@@ -1,6 +1,7 @@
 <template>
     <div class="page-news">
-        <PageHead eyebrow="News" title="资讯动态" sub="服务器重启之后的大事小情, 都记录在这里" img="/imgs/banner/banner2.jpg" />
+        <PageHead eyebrow="News & Chronicle" title="资讯与编年史" sub="服务器的大事小情, 以及它一路走来的全部历史"
+            img="/imgs/banner/banner2.jpg" />
 
         <div class="body">
             <!-- 资讯动态 -->
@@ -32,15 +33,30 @@
                     有新闻要爆料? 欢迎通过 QQ <b>{{ SERVER.recruitQQ }}</b> 投稿, 我们会择优刊登
                 </div>
             </section>
+
+            <!-- 服务器编年史 -->
+            <section id="chronicle" class="block">
+                <div class="block-head" v-reveal>
+                    <span class="num">02</span>
+                    <div>
+                        <h2>服务器编年史</h2>
+                        <span class="range">从 2019 年 10 岁的第一个服务器, 到 2026 年打赢复活赛</span>
+                    </div>
+                </div>
+
+                <Timeline :chapters="Chapters" />
+            </section>
         </div>
     </div>
 </template>
 
 <script setup>
 import PageHead from '../components/PageHead.vue'
+import Timeline from '../components/Timeline.vue'
 import { SERVER } from '../config'
 // 内容数据: 用本地管理工具(npm run admin)维护, 保存后 Vite 会自动热更新
 import News from '../data/news.json'
+import Chapters from '../data/chapters.json'
 </script>
 
 <style lang="less" scoped>
