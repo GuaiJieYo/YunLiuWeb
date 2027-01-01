@@ -1,13 +1,14 @@
 {
     "core": {
-        "id": "BananaQwQ",
-        "name": "你的小蕉呀",
+        "id": "XiaoJiaoQwQ",
+        "name": "小蕉",
         "uuid": "a00f79d6057e41e6bd737800d1bca7ec",
-        "bio": "云琉世界创始人。2019 年从 10 岁时的第一个服务器起步, 历经 BFC、一周目、四年停服, 到 2026 年带领团队打赢\"复活赛\"—— 四年坚守, 只为把一个温馨的服务器交到玩家手上。"
+        "bio": "YunLiuStudio 创始人。2019 年从 10 岁时的第一个服务器起步, 历经 BFC、一周目、四年停服, 到 2026 年带领团队打赢\"复活赛\"—— 八年坚守, 只为把一个温馨的服务器交到玩家手上。",
+        "avatar": "https://minotar.net/helm/XiaoJiaoQwQ/64"
     },
     "groups": [
         {
-            "name": "技术组",
+            "name": "技术部",
             "members": [
                 {
                     "id": "MSDNicrosoft",
@@ -24,139 +25,151 @@
                     "uuid": "Yun_mo_an"
                 },
                 {
-                    "id": "QingzhengLuyu",
-                    "name": "清蒸鲈鱼",
-                    "uuid": "MHF_Steve"
-                },
-                {
                     "id": "HiTech0926",
-                    "uuid": "MHF_Steve"
+                    "uuid": "MHF_Steve",
+                    "avatar": "https://minotar.net/helm/HiTech0926/64"
+                },
+                {
+                    "id": "Asaba_Kureha",
+                    "uuid": "MHF_Steve",
+                    "name": "浅羽暮白",
+                    "avatar": "/imgs/avatars/Asaba_Kureha-upload.jpg"
                 }
             ]
         },
         {
-            "name": "生存组",
-            "members": [
-                {
-                    "id": "WojiaoLiuyue",
-                    "name": "我叫六月",
-                    "uuid": "MHF_Steve"
-                },
-                {
-                    "id": "YLC0704",
-                    "name": "星思",
-                    "uuid": "MHF_Steve"
-                },
-                {
-                    "id": "bilibili_jieke",
-                    "name": "Jack",
-                    "uuid": "MHF_Steve"
-                },
-                {
-                    "id": "awashen",
-                    "name": "shen",
-                    "uuid": "MHF_Steve"
-                }
-            ]
-        },
-        {
-            "name": "建筑组",
+            "name": "建筑部",
             "members": [
                 {
                     "id": "DDMTDXW",
-                    "uuid": "MHF_Steve"
+                    "uuid": "MHF_Steve",
+                    "avatar": "https://minotar.net/helm/DDMTDXW/64"
                 },
                 {
-                    "id": "Young2023",
+                    "id": "",
                     "name": "Young",
-                    "uuid": "MHF_Steve"
+                    "uuid": "MHF_Steve",
+                    "avatar": "/imgs/avatars/Young-upload.jpg"
                 },
                 {
-                    "id": "Deep2023",
+                    "id": "",
                     "name": "Deep",
-                    "uuid": "MHF_Steve"
+                    "uuid": "MHF_Steve",
+                    "avatar": "/imgs/avatars/avatar-upload.jpg"
                 },
                 {
-                    "id": "DFish2023",
+                    "id": "",
                     "name": "DFish",
-                    "uuid": "MHF_Steve"
+                    "uuid": "MHF_Steve",
+                    "avatar": "/imgs/avatars/DFish-upload.jpg"
                 },
                 {
-                    "id": "KING2023",
+                    "id": "",
                     "name": "KING",
-                    "uuid": "MHF_Steve"
+                    "uuid": "MHF_Steve",
+                    "avatar": "/imgs/avatars/KING-upload.jpg"
                 }
             ]
         },
         {
-            "name": "策划组",
+            "name": "组织部",
             "members": [
                 {
                     "id": "StarTie233",
-                    "uuid": "MHF_Steve"
+                    "uuid": "MHF_Steve",
+                    "avatar": "/imgs/avatars/StarTie233-upload.jpg"
                 },
                 {
                     "id": "Ak1Towa",
                     "name": "千秋",
-                    "uuid": "MHF_Steve"
+                    "uuid": "MHF_Steve",
+                    "avatar": "https://minotar.net/helm/Ak1Towa/64"
                 },
                 {
-                    "id": "Asaba_Kureha",
-                    "name": "暮白",
-                    "uuid": "MHF_Steve"
+                    "id": "dada_qwq",
+                    "uuid": "MHF_Steve",
+                    "avatar": "https://minotar.net/helm/dada_qwq/64"
                 }
             ]
         },
         {
-            "name": "宣传组",
+            "name": "宣传部",
             "members": [
                 {
                     "id": "lizhimo",
                     "name": "帅气默哥",
-                    "uuid": "MHF_Steve"
+                    "uuid": "MHF_Steve",
+                    "avatar": "https://minotar.net/helm/lizhimo/64"
                 },
                 {
-                    "id": "XiaoQu2022",
+                    "id": "",
                     "name": "小趣",
-                    "uuid": "MHF_Steve"
+                    "uuid": "MHF_Steve",
+                    "avatar": "/imgs/avatars/__-upload.jpg"
                 }
             ]
         },
         {
-            "name": "后勤组",
+            "name": "后勤部",
             "members": [
                 {
                     "id": "Jared2021",
-                    "uuid": "MHF_Steve"
+                    "uuid": "MHF_Steve",
+                    "avatar": "/imgs/avatars/Jared2021-upload.jpg"
                 },
                 {
                     "id": "s_weswer",
                     "name": "三味书屋",
-                    "uuid": "MHF_Steve"
+                    "uuid": "MHF_Steve",
+                    "avatar": "https://minotar.net/helm/s_weswer/64"
                 },
                 {
                     "id": "tian_qi_",
                     "name": "天启",
-                    "uuid": "MHF_Steve"
+                    "uuid": "MHF_Steve",
+                    "avatar": "https://minotar.net/helm/tian_qi_/64"
                 },
                 {
                     "id": "SuXuan_Dev",
                     "name": "HF",
-                    "uuid": "MHF_Steve"
-                },
-                {
-                    "id": "dada_qwq",
-                    "uuid": "MHF_Steve"
+                    "uuid": "MHF_Steve",
+                    "avatar": "https://minotar.net/helm/SuXuan_Dev/64"
                 },
                 {
                     "id": "MontionBlur",
                     "name": "月光水含",
-                    "uuid": "MHF_Steve"
+                    "uuid": "MHF_Steve",
+                    "avatar": "https://minotar.net/helm/MontionBlur/64"
                 },
                 {
                     "id": "Admire_Link",
                     "name": "Admire思慕",
-                    "uuid": "MHF_Steve"
+                    "uuid": "MHF_Steve",
+                    "avatar": "https://minotar.net/helm/Admire_Link/64"
+                },
+                {
+                    "id": "huangyu_id",
+                    "uuid": "MHF_Steve",
+                    "name": "我叫六月",
+                    "avatar": "https://minotar.net/helm/huangyu_id/64"
+                },
+                {
+                    "id": "YLC0704",
+                    "uuid": "MHF_Steve",
+                    "avatar": "https://minotar.net/helm/YLC0704/64",
+                    "name": "星思"
+                },
+                {
+                    "id": "Luck_Jack",
+                    "uuid": "MHF_Steve",
+                    "name": "Jack",
+                    "avatar": "https://minotar.net/helm/Luck_Jack/64"
+                },
+                {
+                    "id": "awashen",
+                    "uuid": "MHF_Steve",
+                    "name": "shen",
+                    "avatar": "https://minotar.net/helm/awashen/64"
                 }
             ]
         }

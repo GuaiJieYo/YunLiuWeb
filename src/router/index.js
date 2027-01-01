@@ -7,6 +7,7 @@ const FeedBack = () => import('../views/feedback.vue')
 const Surprise = () => import('../views/surprise.vue')
 const News = () => import('../views/news.vue')
 const History = () => import('../views/history.vue')
+const Album = () => import('../views/album.vue')
 const Community = () => import('../views/community.vue')
 const NotFound = () => import('../views/notfound.vue')
 
@@ -34,6 +35,14 @@ const routes = [
     component: History,
     meta: {
       title: '云琉编年史'
+    }
+  },
+  {
+    path: '/album',
+    name: 'album',
+    component: Album,
+    meta: {
+      title: '服务器相册'
     }
   },
   {

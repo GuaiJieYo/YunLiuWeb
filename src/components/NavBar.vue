@@ -84,6 +84,7 @@ let btn = ref()
 const pages = [
     { label: '资讯', path: '/news' },
     { label: '历史', path: '/history' },
+    { label: '相册', path: '/album' },
     { label: '条约', path: '/rule' },
     { label: '反馈', path: '/feedback' },
     { label: '地图', ext: true, url: SERVER.mapUrl, path: 'ext-map' },
