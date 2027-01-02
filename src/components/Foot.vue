@@ -51,8 +51,10 @@ import { SERVER } from '../config'
 
 const year = new Date().getFullYear()
 
-// 网站运行天数: 由 vite.config.js 构建时注入的首次 commit 时间戳起算
-const days = Math.max(1, Math.floor((Date.now() - Number(__SITE_BIRTH__)) / 86400000))
+// 网站运行天数: 由 vite.config.js 构建时注入的首次 commit 时间戳起算, 按自然日取各自本地零点相减(每天零点 +1, 而非按 24 小时满额在生日钟点翻日)
+const BIRTH = new Date(Number(__SITE_BIRTH__))
+const midnight = d => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime()
+const days = Math.max(1, Math.round((midnight(new Date()) - midnight(BIRTH)) / 86400000))
 
 const List = [
     { title: 'BiliBili', link: 'https://space.bilibili.com/436928745', icon: 'icon-bilibili' },
