@@ -30,12 +30,13 @@
         "从燕京到藏原，十一城走遍，没有这一处"
     ],
     "backgrounds": {
-        "join": "/imgs/banner/banner5.jpg",
+        "join": "/imgs/bg/join.jpg",
         "longyuan": "/imgs/longyuan.jpg",
-        "news": "/imgs/banner/banner2.jpg",
-        "history": "/imgs/banner/banner1.jpg",
-        "community": "/imgs/banner/banner4.jpg",
-        "rule": "/imgs/banner/banner3.jpg",
-        "feedback": "/imgs/banner/banner3.jpg"
+        "news": "/imgs/bg/news.jpg",
+        "history": "/imgs/bg/history.jpg",
+        "community": "/imgs/bg/community.jpg",
+        "rule": "/imgs/bg/rule.jpg",
+        "feedback": "/imgs/bg/feedback.jpg",
+        "album": "/imgs/bg/album.jpg"
     }
 }
